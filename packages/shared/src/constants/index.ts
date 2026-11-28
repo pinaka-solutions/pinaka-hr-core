@@ -12,15 +12,15 @@ import { PlanTier } from "../types/index.js";
 // NOTE: EMP HRMS is NOT a module — it's the core platform (EMP Cloud = HRMS)
 // NOTE: EMP Billing is NOT a module — it's the internal billing engine for EMP Cloud
 export const DEFAULT_MODULES = [
-  { slug: "emp-payroll", name: "EMP Payroll", description: "Payroll processing, tax computation & compliance" },
-  { slug: "emp-monitor", name: "EMP Monitor", description: "Employee activity & productivity monitoring" },
-  { slug: "emp-recruit", name: "EMP Recruit", description: "Applicant tracking & hiring pipeline" },
-  { slug: "emp-field", name: "EMP Field", description: "Field force GPS check-in & route optimization" },
-  { slug: "emp-biometrics", name: "EMP Biometrics", description: "Biometric authentication & facial recognition" },
-  { slug: "emp-projects", name: "EMP Projects", description: "Project management & time tracking" },
-  { slug: "emp-rewards", name: "EMP Rewards", description: "Employee recognition, badges & kudos" },
-  { slug: "emp-performance", name: "EMP Performance", description: "Performance reviews, OKRs & succession planning" },
-  { slug: "emp-exit", name: "EMP Exit", description: "Exit management & full-final settlement" },
+  { slug: "emp-payroll", name: "Pinaka Payroll", description: "Payroll processing, tax computation & compliance" },
+  { slug: "emp-monitor", name: "Pinaka Monitor", description: "Employee activity & productivity monitoring" },
+  { slug: "emp-recruit", name: "Pinaka Recruit", description: "Applicant tracking & hiring pipeline" },
+  { slug: "emp-field", name: "Pinaka Field", description: "Field force GPS check-in & route optimization" },
+  { slug: "emp-biometrics", name: "Pinaka Biometrics", description: "Biometric authentication & facial recognition" },
+  { slug: "emp-projects", name: "Pinaka Projects", description: "Project management & time tracking" },
+  { slug: "emp-rewards", name: "Pinaka Rewards", description: "Employee recognition, badges & kudos" },
+  { slug: "emp-performance", name: "Pinaka Performance", description: "Performance reviews, OKRs & succession planning" },
+  { slug: "emp-exit", name: "Pinaka Exit", description: "Exit management & full-final settlement" },
   { slug: "emp-lms", name: "Learning Management & Training", description: "Learning management, courses, certifications & compliance training" },
 ] as const;
 

@@ -10,6 +10,7 @@ import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { setAuthPersistence, useAuthStore } from "@/lib/auth-store";
 import { getPaymentRestrictionDestination } from "@/lib/organization-access";
 import { getLocalizedLoginError } from "./login-error-i18n";
+import { SourceNotice } from "@/components/SourceNotice";
 
 export default function LoginPage() {
   const { t } = useTranslation();
@@ -53,7 +54,7 @@ export default function LoginPage() {
         // Super admins live at sentinel org_id=0 with no real org row,
         // so the backend returns org=null.
         org_id: result.org?.id ?? result.user.organization_id ?? 0,
-        org_name: result.org?.name ?? "EMP Cloud Platform",
+        org_name: result.org?.name ?? "Pinaka HR",
         payment_restricted: Boolean(result.payment_restricted),
       };
       setAuthPersistence(rememberMe);
@@ -78,17 +79,11 @@ export default function LoginPage() {
         aria-label={t("auth.heroTitle")}
         className="relative hidden min-h-screen overflow-hidden bg-[#eaf2ff] lg:block"
       >
-        <img
-          src="/empcloud-login-hero.png"
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 h-full w-full object-cover object-bottom"
-        />
         <div className="absolute inset-0 bg-gradient-to-b from-white/45 via-white/5 to-transparent" />
         <div className="relative z-10 max-w-[860px] px-[7%] pt-[3.5vh]">
           <img
-            src="/empcloud-logo.png"
-            alt="EMP Cloud"
+            src="/brand/logo.png"
+            alt="Pinaka HR"
             className="h-auto w-44 object-contain"
           />
 
@@ -114,8 +109,8 @@ export default function LoginPage() {
         <div className="relative z-10 w-full max-w-[372px] rounded-[18px] border border-[#dfe7f3] bg-white/95 p-5 shadow-[0_24px_70px_rgba(50,89,160,0.15)] backdrop-blur-sm sm:p-6">
           <header className="text-center">
             <img
-              src="/empcloud-logo.png"
-              alt="EMP Cloud"
+              src="/brand/logo.png"
+              alt="Pinaka HR"
               className="mx-auto h-auto w-44 object-contain"
             />
             <h2 className="mt-4 text-[1.625rem] font-bold tracking-[-0.025em] text-[#07112d]">
@@ -270,6 +265,7 @@ export default function LoginPage() {
               </Link>
             </p>
           </form>
+          <SourceNotice className="mt-4 text-center" />
         </div>
       </section>
     </main>

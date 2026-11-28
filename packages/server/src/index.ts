@@ -327,7 +327,7 @@ async function main() {
 
   // Start server
   const server = app.listen(config.port, () => {
-    logger.info(`EMP Cloud server running on port ${config.port}`);
+    logger.info(`Pinaka HR server running on port ${config.port}`);
     logger.info(`Environment: ${config.nodeEnv}`);
     logger.info(`OIDC Discovery: ${config.baseUrl}/.well-known/openid-configuration`);
     logger.info(`OAuth Authorize: ${config.baseUrl}/oauth/authorize`);

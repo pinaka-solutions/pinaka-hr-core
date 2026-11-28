@@ -406,7 +406,7 @@ export default function OnboardingWizard() {
         <div className="max-w-3xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Building2 className="h-7 w-7 text-brand-600" />
-            <span className="text-base font-semibold tracking-tight text-foreground">EMP Cloud Setup</span>
+            <span className="text-base font-semibold tracking-tight text-foreground">Pinaka HR Setup</span>
           </div>
         </div>
       </div>

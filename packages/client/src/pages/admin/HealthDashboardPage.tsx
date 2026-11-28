@@ -72,7 +72,7 @@ interface HealthCheckResult {
 // ---------------------------------------------------------------------------
 
 const MODULE_ICONS: Record<string, string> = {
-  empcloud: "EC",
+  empcloud: "HR",
   "emp-recruit": "RC",
   "emp-performance": "PF",
   "emp-rewards": "RW",

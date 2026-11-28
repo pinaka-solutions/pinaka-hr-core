@@ -445,9 +445,9 @@
   },
   "auth": {
     "signIn": "サインイン",
-    "signInTo": "EMP Cloudにサインイン",
+    "signInTo": "Pinaka HRにサインイン",
     "signingIn": "サインイン中...",
-    "loginSubtitle": "EMP Cloudアカウントにサインイン",
+    "loginSubtitle": "Pinaka HRアカウントにサインイン",
     "welcomeBack": "おかえりなさい",
     "rememberMe": "ログイン状態を保持",
     "heroTitle": "ひとつのプラットフォーム。",
@@ -496,7 +496,7 @@
     "trustedByModernTeams": "現代のチームに選ばれています",
     "simplerHR": "よりシンプルな人事。より強い組織。",
     "last30Days": "過去30日間",
-    "monitorAdminTitle": "EMP Monitor — 管理者アクセス",
+    "monitorAdminTitle": "Pinaka Monitor — 管理者アクセス",
     "monitorAdminDescription": "Monitorのすべての権限があります。SSOで安全に続行してください。",
     "loginAsAdmin": "管理者としてログイン",
     "yourModulesDescription": "EMPモジュールへのアクセスと管理ができます。起動、利用状況の監視を行い、組織の運営を円滑に保ちます。",
@@ -518,8 +518,8 @@
     "moduleOffline": "モジュールオフライン",
     "yourModules": "あなたのモジュール",
     "coreHRMS": "コアHRMS",
-    "coreHRMSName": "EMP Cloud - コアHRMS",
-    "coreHRMSDescription": "包括的なHR管理プラットフォーム。従業員プロフィールの管理、シフトとジオフェンシングによる勤怠追跡、多段階承認による休暇申請の処理、有効期限追跡付きの従業員書類整理、全社に向けたお知らせの発信、承認追跡付きのポリシー管理が可能です。EMP Cloudサブスクリプションに無料で含まれています。",
+    "coreHRMSName": "Pinaka HR - コアHRMS",
+    "coreHRMSDescription": "包括的なHR管理プラットフォーム。従業員プロフィールの管理、シフトとジオフェンシングによる勤怠追跡、多段階承認による休暇申請の処理、有効期限追跡付きの従業員書類整理、全社に向けたお知らせの発信、承認追跡付きのポリシー管理が可能です。Pinaka HRサブスクリプションに無料で含まれています。",
     "includedFree": "無料含まれています",
     "noModulesYet": "有料モジュールはまだありません。コアHRMSは上記で有効です。",
     "browseModules": "モジュールマーケットプレイスを見る",
@@ -549,31 +549,31 @@
   },
   "modules": {
     "emp-rewards": {
-      "name": "EMP Rewards",
+      "name": "Pinaka Rewards",
       "description": "従業員の認識、バッジ、賛辞"
     },
     "emp-recruit": {
-      "name": "EMP Recruit",
+      "name": "Pinaka Recruit",
       "description": "応募者追跡と採用パイプライン"
     },
     "emp-projects": {
-      "name": "EMP Projects",
+      "name": "Pinaka Projects",
       "description": "プロジェクト管理と時間追跡"
     },
     "emp-performance": {
-      "name": "EMP Performance",
+      "name": "Pinaka Performance",
       "description": "パフォーマンスレビュー、OKR、後継者計画"
     },
     "emp-monitor": {
-      "name": "EMP Monitor",
+      "name": "Pinaka Monitor",
       "description": "従業員の活動と生産性のモニタリング"
     },
     "emp-field": {
-      "name": "EMP Field",
+      "name": "Pinaka Field",
       "description": "フィールドのGPSチェックインとルート最適化"
     },
     "emp-exit": {
-      "name": "EMP Exit",
+      "name": "Pinaka Exit",
       "description": "退職管理と最終精算"
     },
     "emp-lms": {
@@ -581,11 +581,11 @@
       "description": "学習管理、コース、認定、コンプライアンストレーニング"
     },
     "emp-payroll": {
-      "name": "EMP Payroll",
+      "name": "Pinaka Payroll",
       "description": "給与管理、税務申告、コンプライアンスレポート"
     },
     "emp-biometrics": {
-      "name": "EMP Biometrics",
+      "name": "Pinaka Biometrics",
       "description": "生体認証勤怠追跡"
     }
   },
@@ -1308,7 +1308,7 @@
       "workedLabel": "勤務",
       "notYet": "未",
       "webDisabled": "Web打刻は無効",
-      "webDisabledTooltip": "Web打刻は管理者によって無効化されています。EmpCloudモバイルアプリまたは生体認証デバイスをご利用ください。",
+      "webDisabledTooltip": "Web打刻は管理者によって無効化されています。Pinaka HRモバイルアプリまたは生体認証デバイスをご利用ください。",
       "checkIn": "出勤",
       "checkOut": "退勤",
       "completed": "本日完了",
@@ -1728,7 +1728,7 @@
       "disableAction": "全員を無効化"
     },
     "lock": {
-      "monitorTooltip": "EMP Monitorは組織管理者に対して常に有効です。削除するには、設定 → サブスクリプションでモジュールを無効化してください。",
+      "monitorTooltip": "Pinaka Monitorは組織管理者に対して常に有効です。削除するには、設定 → サブスクリプションでモジュールを無効化してください。",
       "payrollTooltip": "給与計算はデフォルトですべての従業員に有効です。削除するには、設定 → サブスクリプションで契約を解除してください。",
       "lockedOn": "{{module}}は有効な状態でロックされています"
     },
@@ -1755,7 +1755,7 @@
   "modulesPage": {
     "title": "モジュールマーケットプレイス",
     "subtitle": "組織向けのEMPモジュールを閲覧し、購読します。",
-    "aiBannerTitle": "すべてのモジュールにEMP AIが含まれます",
+    "aiBannerTitle": "すべてのモジュールにPinaka AIが含まれます",
     "aiBannerDesc": "AIを活用したインテリジェントなHRアシスタント — 質問、インサイトの取得、すべてのモジュールでのタスク自動化が可能です。",
     "coreIncludedFree": "コア — 無料含まれています",
     "freeTier": "無料枠",
@@ -2298,7 +2298,7 @@
   },
   "accountSecurity": {
     "title": "アカウントのセキュリティ",
-    "subtitle": "EmpCloud へのサインインに使用するパスワードを更新します。",
+    "subtitle": "Pinaka HR へのサインインに使用するパスワードを更新します。",
     "changePassword": "パスワードの変更",
     "hint": "他のどこでも再利用しないパスワードを使用してください。大文字・小文字・数字・特殊文字を含む8文字以上である必要があります。",
     "currentPassword": "現在のパスワード",
@@ -2664,15 +2664,15 @@
     "channel": {
       "dashboard": "ダッシュボード（ウェブ）",
       "biometric": "生体認証デバイス",
-      "app": "EmpCloud モバイルアプリ"
+      "app": "Pinaka HR モバイルアプリ"
     },
     "channelDesc": {
       "dashboard": "ウェブダッシュボードからの手動打刻",
       "biometric": "生体認証デバイスによる顔／指紋／QR",
-      "app": "EmpCloud Android／iOS アプリケーション"
+      "app": "Pinaka HR Android／iOS アプリケーション"
     },
     "enableGeofencing": "モバイルアプリのジオフェンシングを有効化",
-    "enableGeofencingDesc": "打刻を許可する前に、EmpCloud モバイルアプリにユーザーの位置をジオフェンスと照合させます。ダッシュボードと生体認証デバイスはこの設定を無視します。下でジオフェンスを管理してください。",
+    "enableGeofencingDesc": "打刻を許可する前に、Pinaka HR モバイルアプリにユーザーの位置をジオフェンスと照合させます。ダッシュボードと生体認証デバイスはこの設定を無視します。下でジオフェンスを管理してください。",
     "updated": "勤怠設定を更新しました",
     "updateError": "勤怠設定を更新できませんでした",
     "atLeastOneChannel": "少なくとも1つのチャネルを有効にしておく必要があります",
@@ -3416,7 +3416,7 @@
   },
   "invoicesAdmin": {
     "title": "請求書",
-    "subtitle": "すべての顧客組織にわたるすべての請求書（emp-billing からプロキシ）。支払い済みにする、メールで送信する、PDF を表示する、または任意の組織に代わってサブスクリプションを作成できます。",
+    "subtitle": "すべての顧客組織にわたるすべての請求書（Pinaka Billing からプロキシ）。支払い済みにする、メールで送信する、PDF を表示する、または任意の組織に代わってサブスクリプションを作成できます。",
     "subscribeOnBehalf": "代理でサブスクライブ",
     "filters": {
       "searchLabel": "検索",
@@ -3484,7 +3484,7 @@
     },
     "subscribe": {
       "title": "組織を代理でサブスクライブ",
-      "description": "EmpCloud 内でサブスクリプションを作成し、標準の Webhook を emp-billing に送信します。クライアント、プラン、および最初の請求書が自動的にプロビジョニングされます。",
+      "description": "Pinaka HR 内でサブスクリプションを作成し、標準の Webhook を Pinaka Billing に送信します。クライアント、プラン、および最初の請求書が自動的にプロビジョニングされます。",
       "orgLabel": "組織",
       "orgLoadingPlaceholder": "組織を読み込み中…",
       "orgNonePlaceholder": "利用可能な組織がありません",
@@ -3517,7 +3517,7 @@
       "pdfError": "請求書 PDF の読み込みに失敗しました",
       "subscribeSuccess": "サブスクリプションを作成しました。まもなく請求書が表示されます",
       "genericError": "失敗しました",
-      "subscribeError": "サブスクリプションの作成に失敗しました。組織が有効であること、および emp-billing が稼働していることを確認してください。"
+      "subscribeError": "サブスクリプションの作成に失敗しました。組織が有効であること、および Pinaka Billing が稼働していることを確認してください。"
     },
     "invoiceCount_one": "{{count}} 件の請求書",
     "invoiceCount_other": "{{count}} 件の請求書"
@@ -3638,7 +3638,7 @@
     },
     "invoiceModal": {
       "title": "手動請求書 — {{org}} · {{module}}",
-      "description": "このサブスクリプションの内部メモに請求書の登録意図を監査用に記録します。実際の請求書ドキュメントは、次回の同期時に EMP Billing で作成されます。",
+      "description": "このサブスクリプションの内部メモに請求書の登録意図を監査用に記録します。実際の請求書ドキュメントは、次回の同期時に Pinaka Billing で作成されます。",
       "amountLabel": "金額（{{currency}}）",
       "descriptionLabel": "説明",
       "descriptionPlaceholder": "初期セットアップ費用、カスタム機能の開発など",
@@ -3878,7 +3878,7 @@
   },
   "superAdminDashboard": {
     "title": "プラットフォームダッシュボード",
-    "subtitle": "EMP Cloud プラットフォーム全体のリアルタイム概要。",
+    "subtitle": "Pinaka HR プラットフォーム全体のリアルタイム概要。",
     "loading": "プラットフォームデータを読み込んでいます...",
     "error": {
       "title": "ダッシュボードデータの読み込みに失敗しました",
@@ -3966,7 +3966,7 @@
   },
   "healthDashboard": {
     "title": "サービス稼働状況",
-    "subtitle": "EMP Cloud エコシステムの全サービスのリアルタイム稼働状況",
+    "subtitle": "Pinaka HR エコシステムの全サービスのリアルタイム稼働状況",
     "refreshing": "更新中...",
     "actions": {
       "checking": "確認中...",
@@ -4254,7 +4254,7 @@
   },
   "logDashboard": {
     "title": "ログダッシュボード",
-    "subtitle": "すべての EMP Cloud モジュールをリアルタイムで監視",
+    "subtitle": "すべての Pinaka HR モジュールをリアルタイムで監視",
     "actions": {
       "refresh": "更新"
     },
@@ -5438,9 +5438,9 @@
     "toast": {
       "success": "招待を承諾しました。サインインできます。"
     },
-    "logoAlt": "EmpCloud",
+    "logoAlt": "Pinaka HR",
     "heading": "招待を承諾",
-    "subheading": "名前とパスワードを設定して、EMP Cloudアカウントを有効化します。",
+    "subheading": "名前とパスワードを設定して、Pinaka HRアカウントを有効化します。",
     "loadingInvitation": "招待を読み込んでいます…",
     "form": {
       "firstNameLabel": "名",
@@ -5509,7 +5509,7 @@
   },
   "registerPage": {
     "header": {
-      "title": "EMP Cloud アカウントを作成",
+      "title": "Pinaka HR アカウントを作成",
       "subtitle": "数分で組織のセットアップが完了します"
     },
     "error": {
@@ -6884,11 +6884,11 @@
     },
     "heading": "APIキー",
     "newKeyButton": "新規キー",
-    "description": "EmpCloud APIへのプログラムによるアクセス用のキーを生成します。1つのキーはEmpCloudとPayrollモジュールの両方で使用でき、作成した管理者の権限を引き継ぎます。",
+    "description": "Pinaka HR APIへのプログラムによるアクセス用のキーを生成します。1つのキーはPinaka HRとPayrollモジュールの両方で使用でき、作成した管理者の権限を引き継ぎます。",
     "howTo": {
       "title": "APIキーの使い方",
       "intro": "生成されたキーは<strong>ベアラートークン</strong>です。ログイン済みのセッショントークンとまったく同じように、すべてのAPIリクエストの<code>Authorization</code>ヘッダーで送信してください：",
-      "bulletBothSystems": "<strong>両方のシステムで使用可能。</strong>同じトークンでEmpCloud APIとPayrollモジュールAPIの両方に認証できます。個別のログインやトークン交換は不要です。",
+      "bulletBothSystems": "<strong>両方のシステムで使用可能。</strong>同じトークンでPinaka HR APIとPayrollモジュールAPIの両方に認証できます。個別のログインやトークン交換は不要です。",
       "bulletInheritsPermissions": "<strong>権限を引き継ぎます。</strong>キーは、作成した管理者ができる操作のみを実行できます。常にその管理者の現在のロールを反映し、ロールを変更するとキーのアクセス権も変わります。",
       "bulletShownOnce": "<strong>表示は一度のみ。</strong>完全なキーは作成時に一度だけ表示されます。安全な場所（シークレットマネージャーなど）に保管してください。当社はハッシュ化したコピーのみを保持しており、再表示できません。",
       "bulletRevocable": "<strong>失効・有効期限の設定が可能。</strong>任意の有効期限を設定するか、いつでもキーを失効できます。失効または期限切れのキーは、あらゆる場所で直ちに動作しなくなります。キーはパスワードと同様に扱ってください。所持する誰もがあなたの権限で操作できます。"

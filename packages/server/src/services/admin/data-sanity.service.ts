@@ -655,19 +655,19 @@ async function checkExitUserSync(): Promise<SanityCheck> {
       for (const user of stillActive) {
         issues.push({
           id: user.id,
-          description: `User "${user.first_name} ${user.last_name}" (${user.email}) has completed exit but is still active (status=1) in EMP Cloud`,
+          description: `User "${user.first_name} ${user.last_name}" (${user.email}) has completed exit but is still active (status=1) in Pinaka HR`,
         });
       }
     }
 
     if (issues.length === 0) {
-      return { name, status: "pass", details: "All completed exits have correctly deactivated users in EMP Cloud.", count: 0 };
+      return { name, status: "pass", details: "All completed exits have correctly deactivated users in Pinaka HR.", count: 0 };
     }
 
     return {
       name,
       status: "fail",
-      details: `${issues.length} user(s) with completed exits are still active in EMP Cloud.`,
+      details: `${issues.length} user(s) with completed exits are still active in Pinaka HR.`,
       count: issues.length,
       items: issues.slice(0, 10),
     };

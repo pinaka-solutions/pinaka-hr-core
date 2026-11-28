@@ -115,8 +115,8 @@ export const config = {
     // below. With neither SendGrid nor SMTP configured, sendEmail() is
     // a no-op (still logs the would-be delivery for debugging).
     sendgridApiKey: process.env.SENDGRID_API_KEY || "",
-    fromEmail: env("SENDGRID_FROM_EMAIL", env("SMTP_FROM", "noreply@empcloud.com")),
-    fromName: env("SENDGRID_FROM_NAME", "EMP Cloud"),
+    fromEmail: env("SENDGRID_FROM_EMAIL", env("SMTP_FROM", "noreply@pinakasolutions.io")),
+    fromName: env("SENDGRID_FROM_NAME", "Pinaka HR"),
     // SMTP fallback — used when SENDGRID_API_KEY is empty but SMTP_HOST
     // is set. Lets local dev with Mailpit/MailHog (host=localhost,
     // port=1025, no auth) actually receive password-reset & invite

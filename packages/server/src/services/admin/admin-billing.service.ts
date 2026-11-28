@@ -405,7 +405,7 @@ export async function markInvoicePaid(
       params.reference || `marked-paid-by-super-admin-${recordedByUserId}`,
     notes:
       params.notes ||
-      `Marked paid from EmpCloud Super Admin by user ${recordedByUserId}`,
+      `Marked paid from Pinaka HR Super Admin by user ${recordedByUserId}`,
     date: new Date().toISOString().slice(0, 10),
     clientId,
   };

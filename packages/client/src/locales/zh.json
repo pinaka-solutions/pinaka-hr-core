@@ -445,9 +445,9 @@
   },
   "auth": {
     "signIn": "登录",
-    "signInTo": "登录 EMP Cloud",
+    "signInTo": "登录 Pinaka HR",
     "signingIn": "登录中...",
-    "loginSubtitle": "登录您的 EMP Cloud 账户",
+    "loginSubtitle": "登录您的 Pinaka HR 账户",
     "welcomeBack": "欢迎回来",
     "rememberMe": "记住我",
     "heroTitle": "一个平台。",
@@ -496,7 +496,7 @@
     "trustedByModernTeams": "现代团队的信赖之选",
     "simplerHR": "更简单的人力资源，更强大的团队。",
     "last30Days": "过去 30 天",
-    "monitorAdminTitle": "EMP Monitor — 管理员访问",
+    "monitorAdminTitle": "Pinaka Monitor — 管理员访问",
     "monitorAdminDescription": "您拥有完整的 Monitor 权限。请通过 SSO 安全继续。",
     "loginAsAdmin": "以管理员身份登录",
     "yourModulesDescription": "访问并管理您的 EMP 模块。启动模块、监控使用情况，让组织顺畅运行。",
@@ -518,8 +518,8 @@
     "moduleOffline": "模块离线",
     "yourModules": "您的模块",
     "coreHRMS": "核心HRMS",
-    "coreHRMSName": "EMP Cloud - 核心HRMS",
-    "coreHRMSDescription": "您的全方位人力资源管理平台。管理员工档案，通过班次和地理围栏跟踪考勤，处理多级审批的休假申请，组织带有有效期跟踪的员工文档，发布公司范围的公告，并管理带有确认跟踪的政策。EMP Cloud 订阅免费包含所有功能。",
+    "coreHRMSName": "Pinaka HR - 核心HRMS",
+    "coreHRMSDescription": "您的全方位人力资源管理平台。管理员工档案，通过班次和地理围栏跟踪考勤，处理多级审批的休假申请，组织带有有效期跟踪的员工文档，发布公司范围的公告，并管理带有确认跟踪的政策。Pinaka HR 订阅免费包含所有功能。",
     "includedFree": "免费包含",
     "noModulesYet": "还没有付费模块。核心HRMS已在上方激活。",
     "browseModules": "浏览模块市场",
@@ -549,31 +549,31 @@
   },
   "modules": {
     "emp-rewards": {
-      "name": "EMP Rewards",
+      "name": "Pinaka Rewards",
       "description": "员工认可、徽章和称赞"
     },
     "emp-recruit": {
-      "name": "EMP Recruit",
+      "name": "Pinaka Recruit",
       "description": "申请者跟踪和招聘流程"
     },
     "emp-projects": {
-      "name": "EMP Projects",
+      "name": "Pinaka Projects",
       "description": "项目管理和时间跟踪"
     },
     "emp-performance": {
-      "name": "EMP Performance",
+      "name": "Pinaka Performance",
       "description": "绩效评估、OKR 和继任规划"
     },
     "emp-monitor": {
-      "name": "EMP Monitor",
+      "name": "Pinaka Monitor",
       "description": "员工活动和生产力监控"
     },
     "emp-field": {
-      "name": "EMP Field",
+      "name": "Pinaka Field",
       "description": "现场GPS签到和路线优化"
     },
     "emp-exit": {
-      "name": "EMP Exit",
+      "name": "Pinaka Exit",
       "description": "离职管理和最终结算"
     },
     "emp-lms": {
@@ -581,11 +581,11 @@
       "description": "学习管理、课程、认证和合规培训"
     },
     "emp-payroll": {
-      "name": "EMP Payroll",
+      "name": "Pinaka Payroll",
       "description": "薪资管理、税务申报和合规报告"
     },
     "emp-biometrics": {
-      "name": "EMP Biometrics",
+      "name": "Pinaka Biometrics",
       "description": "生物识别考勤跟踪"
     }
   },
@@ -1308,7 +1308,7 @@
       "workedLabel": "工时",
       "notYet": "尚未",
       "webDisabled": "网页签到已禁用",
-      "webDisabledTooltip": "管理员已禁用网页签到。请使用 EmpCloud 移动应用或生物识别设备。",
+      "webDisabledTooltip": "管理员已禁用网页签到。请使用 Pinaka HR 移动应用或生物识别设备。",
       "checkIn": "签到",
       "checkOut": "签退",
       "completed": "今日已完成",
@@ -1728,7 +1728,7 @@
       "disableAction": "为所有人禁用"
     },
     "lock": {
-      "monitorTooltip": "EMP Monitor 对组织管理员保持启用状态。如需移除，请在设置 → 订阅中禁用该模块。",
+      "monitorTooltip": "Pinaka Monitor 对组织管理员保持启用状态。如需移除，请在设置 → 订阅中禁用该模块。",
       "payrollTooltip": "工资模块默认对所有员工启用。如需移除，请在设置 → 订阅中取消订阅。",
       "lockedOn": "{{module}} 已启用并锁定"
     },
@@ -1755,7 +1755,7 @@
   "modulesPage": {
     "title": "模块市场",
     "subtitle": "为您的组织浏览和订阅 EMP 模块。",
-    "aiBannerTitle": "所有模块均包含 EMP AI",
+    "aiBannerTitle": "所有模块均包含 Pinaka AI",
     "aiBannerDesc": "由 AI 驱动的智能 HR 助手 — 提问、获取洞察、跨所有模块自动化任务。",
     "coreIncludedFree": "核心 — 免费包含",
     "freeTier": "免费层",
@@ -2298,7 +2298,7 @@
   },
   "accountSecurity": {
     "title": "账户安全",
-    "subtitle": "更新您用于登录 EmpCloud 的密码。",
+    "subtitle": "更新您用于登录 Pinaka HR 的密码。",
     "changePassword": "修改密码",
     "hint": "请使用您不会在其他任何地方重复使用的密码。必须至少 8 个字符，包含大写字母、小写字母、数字和一个特殊字符。",
     "currentPassword": "当前密码",
@@ -2664,15 +2664,15 @@
     "channel": {
       "dashboard": "仪表板（网页）",
       "biometric": "生物识别设备",
-      "app": "EmpCloud 移动应用"
+      "app": "Pinaka HR 移动应用"
     },
     "channelDesc": {
       "dashboard": "通过网页仪表板手动打卡",
       "biometric": "通过生物识别设备进行人脸/指纹/二维码",
-      "app": "EmpCloud Android / iOS 应用"
+      "app": "Pinaka HR Android / iOS 应用"
     },
     "enableGeofencing": "为移动应用启用地理围栏",
-    "enableGeofencingDesc": "指示 EmpCloud 移动应用在允许打卡前根据您的地理围栏验证用户位置。仪表板和生物识别设备会忽略此设置。请在下方管理地理围栏。",
+    "enableGeofencingDesc": "指示 Pinaka HR 移动应用在允许打卡前根据您的地理围栏验证用户位置。仪表板和生物识别设备会忽略此设置。请在下方管理地理围栏。",
     "updated": "考勤设置已更新",
     "updateError": "无法更新考勤设置",
     "atLeastOneChannel": "至少必须保留一个启用的渠道",
@@ -3416,7 +3416,7 @@
   },
   "invoicesAdmin": {
     "title": "发票",
-    "subtitle": "所有客户组织的全部发票（由 emp-billing 代理）。可标记为已付款、通过电子邮件发送、查看 PDF，或代表任意组织创建订阅。",
+    "subtitle": "所有客户组织的全部发票（由 Pinaka Billing 代理）。可标记为已付款、通过电子邮件发送、查看 PDF，或代表任意组织创建订阅。",
     "subscribeOnBehalf": "代为订阅",
     "filters": {
       "searchLabel": "搜索",
@@ -3484,7 +3484,7 @@
     },
     "subscribe": {
       "title": "代表组织订阅",
-      "description": "在 EmpCloud 中创建订阅，将触发发送给 emp-billing 的标准 webhook——客户、套餐和首张发票将自动开通。",
+      "description": "在 Pinaka HR 中创建订阅，将触发发送给 Pinaka Billing 的标准 webhook——客户、套餐和首张发票将自动开通。",
       "orgLabel": "组织",
       "orgLoadingPlaceholder": "正在加载组织…",
       "orgNonePlaceholder": "无可用组织",
@@ -3517,7 +3517,7 @@
       "pdfError": "加载发票 PDF 失败",
       "subscribeSuccess": "订阅已创建；发票稍后将会出现",
       "genericError": "失败",
-      "subscribeError": "创建订阅失败。请检查组织是否有效，以及 emp-billing 是否正在运行。"
+      "subscribeError": "创建订阅失败。请检查组织是否有效，以及 Pinaka Billing 是否正在运行。"
     },
     "invoiceCount_one": "{{count}} 张发票",
     "invoiceCount_other": "{{count}} 张发票"
@@ -3638,7 +3638,7 @@
     },
     "invoiceModal": {
       "title": "手动开票 — {{org}} · {{module}}",
-      "description": "将开票意向记录到该订阅的内部备注中以供审计。实际的发票文档将在下次同步时在 EMP Billing 中创建。",
+      "description": "将开票意向记录到该订阅的内部备注中以供审计。实际的发票文档将在下次同步时在 Pinaka Billing 中创建。",
       "amountLabel": "金额（以 {{currency}} 计）",
       "descriptionLabel": "描述",
       "descriptionPlaceholder": "一次性设置费、定制功能开发等",
@@ -3878,7 +3878,7 @@
   },
   "superAdminDashboard": {
     "title": "平台仪表盘",
-    "subtitle": "整个 EMP Cloud 平台的实时概览。",
+    "subtitle": "整个 Pinaka HR 平台的实时概览。",
     "loading": "正在加载平台数据…",
     "error": {
       "title": "加载仪表盘数据失败",
@@ -3966,7 +3966,7 @@
   },
   "healthDashboard": {
     "title": "服务健康状态",
-    "subtitle": "EMP Cloud 生态系统所有服务的实时健康状态",
+    "subtitle": "Pinaka HR 生态系统所有服务的实时健康状态",
     "refreshing": "正在刷新…",
     "actions": {
       "checking": "正在检查…",
@@ -4254,7 +4254,7 @@
   },
   "logDashboard": {
     "title": "日志仪表板",
-    "subtitle": "跨所有 EMP Cloud 模块的实时监控",
+    "subtitle": "跨所有 Pinaka HR 模块的实时监控",
     "actions": {
       "refresh": "刷新"
     },
@@ -5438,9 +5438,9 @@
     "toast": {
       "success": "邀请已接受，您现在可以登录了。"
     },
-    "logoAlt": "EmpCloud",
+    "logoAlt": "Pinaka HR",
     "heading": "接受邀请",
-    "subheading": "设置您的姓名和密码以激活您的 EMP Cloud 账户。",
+    "subheading": "设置您的姓名和密码以激活您的 Pinaka HR 账户。",
     "loadingInvitation": "正在加载邀请…",
     "form": {
       "firstNameLabel": "名字",
@@ -5509,7 +5509,7 @@
   },
   "registerPage": {
     "header": {
-      "title": "创建您的 EMP Cloud 账户",
+      "title": "创建您的 Pinaka HR 账户",
       "subtitle": "几分钟内即可完成组织设置"
     },
     "error": {
@@ -6884,11 +6884,11 @@
     },
     "heading": "API 密钥",
     "newKeyButton": "新建密钥",
-    "description": "生成用于以编程方式访问 EmpCloud API 的密钥。一个密钥可同时用于 EmpCloud 和 Payroll 模块，并继承创建它的管理员所拥有的权限。",
+    "description": "生成用于以编程方式访问 Pinaka HR API 的密钥。一个密钥可同时用于 Pinaka HR 和 Payroll 模块，并继承创建它的管理员所拥有的权限。",
     "howTo": {
       "title": "如何使用您的 API 密钥",
       "intro": "生成的密钥是<strong>Bearer 令牌</strong>。请在每个 API 请求的 <code>Authorization</code> 标头中发送它——与已登录的会话令牌完全相同：",
-      "bulletBothSystems": "<strong>两个系统通用。</strong>同一令牌可对 EmpCloud API 和 Payroll 模块 API 进行身份验证——无需单独登录或交换令牌。",
+      "bulletBothSystems": "<strong>两个系统通用。</strong>同一令牌可对 Pinaka HR API 和 Payroll 模块 API 进行身份验证——无需单独登录或交换令牌。",
       "bulletInheritsPermissions": "<strong>继承您的权限。</strong>密钥只能执行创建它的管理员所能执行的操作。它始终反映该管理员的当前角色——更改角色后，密钥的访问权限也随之变化。",
       "bulletShownOnce": "<strong>仅显示一次。</strong>完整密钥在创建时仅显示一次。请将其妥善保存在安全的地方（如密钥管理器）——我们仅保留哈希副本，无法再次显示。",
       "bulletRevocable": "<strong>可撤销、可过期。</strong>可设置可选的过期时间，或随时撤销密钥。已撤销或已过期的密钥将在所有地方立即停止工作。请像对待密码一样对待密钥——任何持有它的人都可以以您的权限执行操作。"

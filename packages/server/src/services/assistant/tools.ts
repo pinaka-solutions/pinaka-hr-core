@@ -340,7 +340,7 @@ const tools: AssistantTool[] = [
   }),
   tool({
     name: "get_salary_structure",
-    description: "Get an employee's active salary structure from EMP Payroll.",
+    description: "Get an employee's active salary structure from Pinaka Payroll.",
     schema: z.object({ employee_id: z.number().int().positive(), effective_on: date.optional() }),
     parameters: objectSchema({ employee_id: { type: "integer" }, effective_on: { type: "string", format: "date" } }, ["employee_id"]),
     execute: async (ctx, args) => {
@@ -350,7 +350,7 @@ const tools: AssistantTool[] = [
   }),
   tool({
     name: "get_net_pay",
-    description: "Get the real net pay, gross pay, earnings, and line-item deduction breakdown for one employee and month from EMP Payroll.",
+    description: "Get the real net pay, gross pay, earnings, and line-item deduction breakdown for one employee and month from Pinaka Payroll.",
     schema: z.object({ employee_id: z.number().int().positive(), month: z.number().int().min(1).max(12), year: z.number().int().min(2000).max(2100) }),
     parameters: objectSchema({ employee_id: { type: "integer" }, month: { type: "integer", minimum: 1, maximum: 12 }, year: { type: "integer" } }, ["employee_id", "month", "year"]),
     execute: async (ctx, args) => {
@@ -370,7 +370,7 @@ const tools: AssistantTool[] = [
   }),
   tool({
     name: "get_productivity_summary",
-    description: "Get productivity totals for own, team, or organization scope from EMP Monitor.",
+    description: "Get productivity totals for own, team, or organization scope from Pinaka Monitor.",
     schema: z.object({ scope: scopeSchema, employee_id: z.number().int().positive().optional(), direct_reports_only: z.boolean().default(false), start_date: date.optional(), end_date: date.optional(), days: z.number().int().min(1).max(31).default(31) }),
     parameters: objectSchema({ ...scopeProperties, start_date: { type: "string", format: "date" }, end_date: { type: "string", format: "date" }, days: { type: "integer", minimum: 1, maximum: 31 } }),
     execute: async (ctx, args) => monitorGet(ctx.orgId, "internal-service/productivity-summary", { ...(await monitorParams(ctx, args)), ...validatedMonitorRange(args) }),

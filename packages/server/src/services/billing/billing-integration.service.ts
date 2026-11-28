@@ -657,7 +657,7 @@ export async function getMappedBillingClientId(
   const owner = await db("users")
     .where({ organization_id: orgId, role: "owner" })
     .first();
-  const email = owner?.email || org.contact_email || "billing@empcloud.com";
+  const email = owner?.email || org.contact_email || "billing@pinakasolutions.io";
   const newId = await autoProvisionClient(orgId, org.name, email);
   if (newId && newId !== cachedId) {
     await db("billing_client_mappings")

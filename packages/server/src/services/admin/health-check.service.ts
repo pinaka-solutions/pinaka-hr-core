@@ -113,7 +113,7 @@ async function loadModulesFromDb(): Promise<DbModule[]> {
 
   const out: DbModule[] = [
     {
-      name: "EMP Cloud",
+      name: "Pinaka HR",
       slug: "empcloud",
       api_url: selfUrl,
       port: selfPort,

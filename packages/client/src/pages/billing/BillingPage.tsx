@@ -397,7 +397,7 @@ export default function BillingPage() {
           <div>
             <p className="text-sm font-semibold text-red-800 dark:text-red-200">Organization access is payment-restricted</p>
             <p className="mt-0.5 text-xs leading-5 text-red-700 dark:text-red-300">
-              Review and pay the overdue invoice below. Other EmpCloud pages remain unavailable until payment is confirmed.
+              Review and pay the overdue invoice below. Other Pinaka HR pages remain unavailable until payment is confirmed.
             </p>
           </div>
           <button
@@ -931,7 +931,7 @@ function PayNowButton({ invoiceId }: { invoiceId: string }) {
           order_id: orderId,
           amount: meta.amount,
           currency: meta.currency,
-          name: "EmpCloud",
+          name: "Pinaka HR",
           description: `Invoice payment`,
           handler: async (response: { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string }) => {
             try {

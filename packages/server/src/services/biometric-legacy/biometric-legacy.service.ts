@@ -465,7 +465,7 @@ export async function addLinkedEmail(
   }
 
   const target = await db("users").whereRaw("LOWER(email) = ?", [cleaned]).first();
-  if (!target) return { error: { code: 400, message: "No EmpCloud user found with that email" } };
+  if (!target) return { error: { code: 400, message: "No Pinaka HR user found with that email" } };
   if (Number(target.organization_id) === Number(primaryOrgId)) {
     return { error: { code: 400, message: "That user belongs to the same organisation — nothing to link" } };
   }

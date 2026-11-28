@@ -45,7 +45,7 @@ function reportFilename(question: string, generatedAt: Date): string {
     .filter(Boolean)
     .slice(0, 5)
     .join("-") || "assistant-report";
-  return `empcloud-${slug}-${generatedAt.toISOString().slice(0, 10)}.pdf`;
+  return `pinaka-hr-${slug}-${generatedAt.toISOString().slice(0, 10)}.pdf`;
 }
 
 function tableCells(line: string): string[] {
@@ -76,7 +76,7 @@ export async function buildAssistantReportPdf(input: AssistantReportInput): Prom
       pdf.setTextColor(...BRAND_BLUE);
       pdf.setFont("helvetica", "bold");
       pdf.setFontSize(18);
-      pdf.text("EMPCloud", margin, 16);
+      pdf.text("Pinaka HR", margin, 16);
     }
     pdf.setTextColor(...TEXT_COLOR);
     pdf.setFont("helvetica", "bold");
@@ -238,7 +238,7 @@ export async function buildAssistantReportPdf(input: AssistantReportInput): Prom
     pdf.setFont("helvetica", "normal");
     pdf.setFontSize(8);
     pdf.setTextColor(...MUTED_COLOR);
-    pdf.text("EmpCloud HR Assistant | Confidential", margin, pageHeight - 8);
+    pdf.text("Pinaka HR HR Assistant | Confidential", margin, pageHeight - 8);
     pdf.text(`Page ${page} of ${pageCount}`, pageWidth - margin, pageHeight - 8, { align: "right" });
   }
 
@@ -250,7 +250,7 @@ export async function buildAssistantReportPdf(input: AssistantReportInput): Prom
 
 async function loadLogoDataUrl(): Promise<string | undefined> {
   try {
-    const response = await fetch("/empcloud-logo.png");
+    const response = await fetch("/brand/logo.png");
     if (!response.ok) return undefined;
     const blob = await response.blob();
     return await new Promise<string>((resolve, reject) => {

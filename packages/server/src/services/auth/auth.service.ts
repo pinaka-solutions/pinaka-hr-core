@@ -217,7 +217,7 @@ export async function login(params: {
     role: user.role as UserRole,
     firstName: user.first_name,
     lastName: user.last_name,
-    orgName: org?.name ?? "EMP Cloud Platform",
+    orgName: org?.name ?? "Pinaka HR",
     scope: "openid profile email",
     clientId: EMPCLOUD_CLIENT_ID,
   });

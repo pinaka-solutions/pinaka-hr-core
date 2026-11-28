@@ -1,7 +1,7 @@
 // =============================================================================
 // EMP CLOUD — Email Service
 //
-// Inline HTML templates for the transactional emails EMP Cloud sends:
+// Inline HTML templates for the transactional emails Pinaka HR sends:
 // password reset, user invitation, and post-registration welcome.
 //
 // Transport selection (in order):
@@ -136,24 +136,24 @@ function htmlToPlainText(html: string): string {
 // ---------------------------------------------------------------------------
 
 function logoUrl(): string {
-  return `${config.baseUrl.replace(/\/+$/, "")}/static/empcloud.png`;
+  return `${config.baseUrl.replace(/\/+$/, "")}/static/pinaka-hr.png`;
 }
 
 function layout(innerHtml: string, preheader: string): string {
   return `<!doctype html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EMP Cloud</title></head>
+<title>Pinaka HR</title></head>
 <body style="margin:0;padding:0;background:#f4f6f8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#1f2937;">
 <span style="display:none;visibility:hidden;opacity:0;height:0;width:0;overflow:hidden;">${escapeHtml(preheader)}</span>
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#f4f6f8;padding:32px 16px;">
 <tr><td align="center">
 <table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="max-width:600px;background:#ffffff;border-radius:12px;overflow:hidden;border:1px solid #e5e7eb;">
 <tr><td align="center" style="padding:28px 32px;border-bottom:1px solid #e5e7eb;text-align:center;">
-<img src="${escapeHtml(logoUrl())}" alt="EMP Cloud" width="160" style="display:block;margin:0 auto;max-width:160px;height:auto;border:0;outline:none;text-decoration:none;">
+<img src="${escapeHtml(logoUrl())}" alt="Pinaka HR" width="160" style="display:block;margin:0 auto;max-width:160px;height:auto;border:0;outline:none;text-decoration:none;">
 </td></tr>
 <tr><td style="padding:32px;">${innerHtml}</td></tr>
 <tr><td style="padding:20px 32px;border-top:1px solid #e5e7eb;background:#f9fafb;color:#6b7280;font-size:12px;text-align:center;">
-Sent by EMP Cloud • If you didn't expect this email, you can safely ignore it.
+Sent by Pinaka HR • If you didn't expect this email, you can safely ignore it.
 </td></tr>
 </table></td></tr></table></body></html>`;
 }
@@ -231,7 +231,7 @@ export async function sendBrandedEmail(params: {
 
 /**
  * Password reset email — sent when a user requests to reset their password.
- * Contains a link back to the EMP Cloud client's reset page with the
+ * Contains a link back to the Pinaka HR client's reset page with the
  * single-use token.
  */
 export async function sendPasswordResetEmail(params: {
@@ -246,18 +246,18 @@ export async function sendPasswordResetEmail(params: {
     `
     <h1 style="margin:0 0 16px;font-size:22px;color:#111827;">Reset your password</h1>
     <p style="margin:0 0 12px;line-height:1.6;">${greeting}</p>
-    <p style="margin:0 0 12px;line-height:1.6;">We received a request to reset the password on your EMP Cloud account. Click the button below to choose a new password. The link is valid for one hour.</p>
+    <p style="margin:0 0 12px;line-height:1.6;">We received a request to reset the password on your Pinaka HR account. Click the button below to choose a new password. The link is valid for one hour.</p>
     ${button("Reset my password", url)}
     <p style="margin:0 0 12px;line-height:1.6;color:#6b7280;font-size:13px;">If the button doesn't work, paste this link into your browser:</p>
     <p style="margin:0 0 12px;word-break:break-all;font-size:13px;"><a href="${escapeHtml(url)}" style="color:#2563eb;">${escapeHtml(url)}</a></p>
     <p style="margin:24px 0 0;line-height:1.6;color:#6b7280;font-size:13px;">If you didn't request this, you can safely ignore this email. Your password won't change.</p>
     `,
-    "Reset your EMP Cloud password",
+    "Reset your Pinaka HR password",
   );
 
   await sendEmail({
     to: params.to,
-    subject: "Reset your EMP Cloud password",
+    subject: "Reset your Pinaka HR password",
     html,
   });
 }
@@ -283,18 +283,18 @@ export async function sendInvitationEmail(params: {
     `
     <h1 style="margin:0 0 16px;font-size:22px;color:#111827;">You're invited to join ${escapeHtml(params.orgName)}</h1>
     <p style="margin:0 0 12px;line-height:1.6;">${greeting}</p>
-    <p style="margin:0 0 12px;line-height:1.6;"><strong>${escapeHtml(params.invitedByName)}</strong> has invited you to join <strong>${escapeHtml(params.orgName)}</strong> on EMP Cloud as a <strong>${roleLabel}</strong>.</p>
+    <p style="margin:0 0 12px;line-height:1.6;"><strong>${escapeHtml(params.invitedByName)}</strong> has invited you to join <strong>${escapeHtml(params.orgName)}</strong> on Pinaka HR as a <strong>${roleLabel}</strong>.</p>
     <p style="margin:0 0 12px;line-height:1.6;">Click the button below to accept the invitation and set up your account. This link is valid for 7 days.</p>
     ${button("Accept invitation", url)}
     <p style="margin:0 0 12px;line-height:1.6;color:#6b7280;font-size:13px;">If the button doesn't work, paste this link into your browser:</p>
     <p style="margin:0 0 12px;word-break:break-all;font-size:13px;"><a href="${escapeHtml(url)}" style="color:#2563eb;">${escapeHtml(url)}</a></p>
     `,
-    `You've been invited to join ${params.orgName} on EMP Cloud`,
+    `You've been invited to join ${params.orgName} on Pinaka HR`,
   );
 
   await sendEmail({
     to: params.to,
-    subject: `You've been invited to join ${params.orgName} on EMP Cloud`,
+    subject: `You've been invited to join ${params.orgName} on Pinaka HR`,
     html,
   });
 }
@@ -324,9 +324,9 @@ export async function sendEmailChangedNotification(params: {
   const loginUrl = `${config.email.appUrl.replace(/\/+$/, "")}/login`;
   const html = layout(
     `
-    <h1 style="margin:0 0 16px;font-size:22px;color:#111827;">Your EMP Cloud login email was changed</h1>
+    <h1 style="margin:0 0 16px;font-size:22px;color:#111827;">Your Pinaka HR login email was changed</h1>
     <p style="margin:0 0 12px;line-height:1.6;">${greeting}</p>
-    <p style="margin:0 0 16px;line-height:1.6;">Your administrator updated the email you use to sign in to EMP Cloud.</p>
+    <p style="margin:0 0 16px;line-height:1.6;">Your administrator updated the email you use to sign in to Pinaka HR.</p>
     <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 20px;border-collapse:collapse;background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;width:100%;">
       <tr>
         <td style="padding:12px 16px;font-size:13px;color:#6b7280;width:120px;">Previous email</td>
@@ -338,15 +338,15 @@ export async function sendEmailChangedNotification(params: {
       </tr>
     </table>
     <p style="margin:0 0 16px;line-height:1.6;color:#374151;">${recipientNote}</p>
-    ${button("Sign in to EMP Cloud", loginUrl)}
+    ${button("Sign in to Pinaka HR", loginUrl)}
     <p style="margin:24px 0 0;line-height:1.6;color:#dc2626;font-size:13px;"><strong>Didn't request this change?</strong> Contact your HR administrator immediately — your account may have been compromised.</p>
     `,
-    "Your EMP Cloud login email was changed",
+    "Your Pinaka HR login email was changed",
   );
 
   await sendEmail({
     to: params.to,
-    subject: "Your EMP Cloud login email was changed",
+    subject: "Your Pinaka HR login email was changed",
     html,
   });
 }
@@ -364,9 +364,9 @@ export async function sendWelcomeEmail(params: {
 
   const html = layout(
     `
-    <h1 style="margin:0 0 16px;font-size:22px;color:#111827;">Welcome to EMP Cloud, ${escapeHtml(params.firstName)}!</h1>
-    <p style="margin:0 0 12px;line-height:1.6;">Your organization <strong>${escapeHtml(params.orgName)}</strong> is ready on EMP Cloud. You can sign in any time to start managing your workforce, onboarding employees, tracking leave, running payroll and more.</p>
-    ${button("Sign in to EMP Cloud", url)}
+    <h1 style="margin:0 0 16px;font-size:22px;color:#111827;">Welcome to Pinaka HR, ${escapeHtml(params.firstName)}!</h1>
+    <p style="margin:0 0 12px;line-height:1.6;">Your organization <strong>${escapeHtml(params.orgName)}</strong> is ready on Pinaka HR. You can sign in any time to start managing your workforce, onboarding employees, tracking leave, running payroll and more.</p>
+    ${button("Sign in to Pinaka HR", url)}
     <p style="margin:24px 0 12px;line-height:1.6;font-weight:600;color:#111827;">What's next?</p>
     <ul style="margin:0 0 16px;padding-left:20px;line-height:1.8;color:#374151;">
       <li>Finish the onboarding wizard to add departments, locations and an office calendar</li>
@@ -375,12 +375,12 @@ export async function sendWelcomeEmail(params: {
     </ul>
     <p style="margin:0;line-height:1.6;color:#6b7280;font-size:13px;">If you have any questions, just reply to this email — we're happy to help.</p>
     `,
-    `Welcome to EMP Cloud, ${params.firstName}!`,
+    `Welcome to Pinaka HR, ${params.firstName}!`,
   );
 
   await sendEmail({
     to: params.to,
-    subject: `Welcome to EMP Cloud, ${params.firstName}!`,
+    subject: `Welcome to Pinaka HR, ${params.firstName}!`,
     html,
   });
 }

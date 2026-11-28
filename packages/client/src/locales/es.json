@@ -445,9 +445,9 @@
   },
   "auth": {
     "signIn": "Iniciar sesión",
-    "signInTo": "Iniciar sesión en EMP Cloud",
+    "signInTo": "Iniciar sesión en Pinaka HR",
     "signingIn": "Iniciando sesión...",
-    "loginSubtitle": "Inicia sesión en tu cuenta de EMP Cloud",
+    "loginSubtitle": "Inicia sesión en tu cuenta de Pinaka HR",
     "welcomeBack": "Bienvenido de nuevo",
     "rememberMe": "Recordarme",
     "heroTitle": "Una plataforma.",
@@ -496,7 +496,7 @@
     "trustedByModernTeams": "La elección de equipos modernos",
     "simplerHR": "RR. HH. más simple. Personas más fuertes.",
     "last30Days": "Últimos 30 días",
-    "monitorAdminTitle": "EMP Monitor — Acceso de administrador",
+    "monitorAdminTitle": "Pinaka Monitor — Acceso de administrador",
     "monitorAdminDescription": "Tienes todos los permisos de Monitor. Continúa de forma segura con SSO.",
     "loginAsAdmin": "Acceder como administrador",
     "yourModulesDescription": "Accede y gestiona tus módulos EMP. Inícialos, supervisa su uso y mantén tu organización funcionando sin problemas.",
@@ -518,8 +518,8 @@
     "moduleOffline": "Módulo sin conexión",
     "yourModules": "Tus módulos",
     "coreHRMS": "HRMS principal",
-    "coreHRMSName": "EMP Cloud - HRMS Principal",
-    "coreHRMSDescription": "Tu plataforma completa de gestión de RR. HH. Administra perfiles de empleados, controla la asistencia con turnos y geolocalización, gestiona solicitudes de licencias con aprobaciones multinivel, organiza los documentos de empleados con seguimiento de vencimientos, publica anuncios para toda la empresa y administra políticas con seguimiento de acuses de recibo. Todo incluido gratis con tu suscripción a EMP Cloud.",
+    "coreHRMSName": "Pinaka HR - HRMS Principal",
+    "coreHRMSDescription": "Tu plataforma completa de gestión de RR. HH. Administra perfiles de empleados, controla la asistencia con turnos y geolocalización, gestiona solicitudes de licencias con aprobaciones multinivel, organiza los documentos de empleados con seguimiento de vencimientos, publica anuncios para toda la empresa y administra políticas con seguimiento de acuses de recibo. Todo incluido gratis con tu suscripción a Pinaka HR.",
     "includedFree": "Incluido gratis",
     "noModulesYet": "Aún no hay módulos de pago. El HRMS principal está activo arriba.",
     "browseModules": "Explorar mercado de módulos",
@@ -549,31 +549,31 @@
   },
   "modules": {
     "emp-rewards": {
-      "name": "EMP Rewards",
+      "name": "Pinaka Rewards",
       "description": "Reconocimiento de empleados, insignias y felicitaciones"
     },
     "emp-recruit": {
-      "name": "EMP Recruit",
+      "name": "Pinaka Recruit",
       "description": "Seguimiento de candidatos y proceso de contratación"
     },
     "emp-projects": {
-      "name": "EMP Projects",
+      "name": "Pinaka Projects",
       "description": "Gestión de proyectos y control de tiempo"
     },
     "emp-performance": {
-      "name": "EMP Performance",
+      "name": "Pinaka Performance",
       "description": "Evaluaciones de desempeño, OKR y planificación de sucesión"
     },
     "emp-monitor": {
-      "name": "EMP Monitor",
+      "name": "Pinaka Monitor",
       "description": "Monitoreo de actividad y productividad de empleados"
     },
     "emp-field": {
-      "name": "EMP Field",
+      "name": "Pinaka Field",
       "description": "Fichaje GPS en campo y optimización de rutas"
     },
     "emp-exit": {
-      "name": "EMP Exit",
+      "name": "Pinaka Exit",
       "description": "Gestión de salidas y liquidación final"
     },
     "emp-lms": {
@@ -581,11 +581,11 @@
       "description": "Gestión de aprendizaje, cursos, certificaciones y capacitación de cumplimiento"
     },
     "emp-payroll": {
-      "name": "EMP Payroll",
+      "name": "Pinaka Payroll",
       "description": "Gestión de nómina, declaraciones de impuestos y reportes de cumplimiento"
     },
     "emp-biometrics": {
-      "name": "EMP Biometrics",
+      "name": "Pinaka Biometrics",
       "description": "Control de asistencia biométrico"
     }
   },
@@ -1308,7 +1308,7 @@
       "workedLabel": "Trabajado",
       "notYet": "Aún no",
       "webDisabled": "Registro web desactivado",
-      "webDisabledTooltip": "El registro web está desactivado por tu administrador. Usa la app móvil EmpCloud o un dispositivo biométrico.",
+      "webDisabledTooltip": "El registro web está desactivado por tu administrador. Usa la app móvil Pinaka HR o un dispositivo biométrico.",
       "checkIn": "Registrar Entrada",
       "checkOut": "Registrar Salida",
       "completed": "Completado por hoy",
@@ -1728,7 +1728,7 @@
       "disableAction": "Deshabilitar para todos"
     },
     "lock": {
-      "monitorTooltip": "EMP Monitor permanece habilitado para los administradores de la organización. Deshabilita el módulo en Configuración → Suscripciones si necesitas retirarlo.",
+      "monitorTooltip": "Pinaka Monitor permanece habilitado para los administradores de la organización. Deshabilita el módulo en Configuración → Suscripciones si necesitas retirarlo.",
       "payrollTooltip": "Nómina está habilitado para todos los empleados de forma predeterminada. Para retirarlo, cancela la suscripción en Configuración → Suscripciones.",
       "lockedOn": "{{module}} está bloqueado como habilitado"
     },
@@ -1755,7 +1755,7 @@
   "modulesPage": {
     "title": "Mercado de módulos",
     "subtitle": "Explora y suscríbete a módulos EMP para tu organización.",
-    "aiBannerTitle": "Todos los módulos incluyen EMP AI",
+    "aiBannerTitle": "Todos los módulos incluyen Pinaka AI",
     "aiBannerDesc": "Asistente de RR. HH. inteligente impulsado por IA — haz preguntas, obtén información y automatiza tareas en todos tus módulos.",
     "coreIncludedFree": "Principal — Incluido gratis",
     "freeTier": "Nivel gratuito",
@@ -2298,7 +2298,7 @@
   },
   "accountSecurity": {
     "title": "Seguridad de la Cuenta",
-    "subtitle": "Actualiza la contraseña que usas para iniciar sesión en EmpCloud.",
+    "subtitle": "Actualiza la contraseña que usas para iniciar sesión en Pinaka HR.",
     "changePassword": "Cambiar Contraseña",
     "hint": "Usa una contraseña que no reutilices en ningún otro lugar. Debe tener más de 8 caracteres con mayúscula, minúscula, dígito y un carácter especial.",
     "currentPassword": "Contraseña actual",
@@ -2664,15 +2664,15 @@
     "channel": {
       "dashboard": "Panel (web)",
       "biometric": "Dispositivos biométricos",
-      "app": "App móvil EmpCloud"
+      "app": "App móvil Pinaka HR"
     },
     "channelDesc": {
       "dashboard": "Fichaje manual desde el panel web",
       "biometric": "Rostro / huella / QR mediante dispositivos biométricos",
-      "app": "Aplicación EmpCloud Android / iOS"
+      "app": "Aplicación Pinaka HR Android / iOS"
     },
     "enableGeofencing": "Activar geocercas para la app móvil",
-    "enableGeofencingDesc": "Indica a la app móvil EmpCloud que valide la ubicación del usuario con tus geocercas antes de permitir un fichaje. El panel y los dispositivos biométricos ignoran esta opción. Gestiona las geocercas abajo.",
+    "enableGeofencingDesc": "Indica a la app móvil Pinaka HR que valide la ubicación del usuario con tus geocercas antes de permitir un fichaje. El panel y los dispositivos biométricos ignoran esta opción. Gestiona las geocercas abajo.",
     "updated": "Configuración de asistencia actualizada",
     "updateError": "No se pudo actualizar la configuración de asistencia",
     "atLeastOneChannel": "Al menos un canal debe permanecer activado",
@@ -3416,7 +3416,7 @@
   },
   "invoicesAdmin": {
     "title": "Facturas",
-    "subtitle": "Todas las facturas de todas las organizaciones de clientes (obtenidas mediante proxy desde emp-billing). Marca como pagada, envía por correo electrónico, visualiza el PDF o crea una suscripción en nombre de cualquier organización.",
+    "subtitle": "Todas las facturas de todas las organizaciones de clientes (obtenidas mediante proxy desde Pinaka Billing). Marca como pagada, envía por correo electrónico, visualiza el PDF o crea una suscripción en nombre de cualquier organización.",
     "subscribeOnBehalf": "Suscribir en su nombre",
     "filters": {
       "searchLabel": "Buscar",
@@ -3484,7 +3484,7 @@
     },
     "subscribe": {
       "title": "Suscribir una organización en su nombre",
-      "description": "Crea la suscripción en EmpCloud, lo que activa el webhook estándar hacia emp-billing: el cliente, el plan y la primera factura se aprovisionan automáticamente.",
+      "description": "Crea la suscripción en Pinaka HR, lo que activa el webhook estándar hacia Pinaka Billing: el cliente, el plan y la primera factura se aprovisionan automáticamente.",
       "orgLabel": "Organización",
       "orgLoadingPlaceholder": "Cargando organizaciones…",
       "orgNonePlaceholder": "No hay organizaciones disponibles",
@@ -3517,7 +3517,7 @@
       "pdfError": "No se pudo cargar el PDF de la factura",
       "subscribeSuccess": "Suscripción creada; la factura aparecerá en un momento",
       "genericError": "Error",
-      "subscribeError": "No se pudo crear la suscripción. Comprueba que la organización sea válida y que emp-billing esté en ejecución."
+      "subscribeError": "No se pudo crear la suscripción. Comprueba que la organización sea válida y que Pinaka Billing esté en ejecución."
     },
     "invoiceCount_one": "{{count}} factura",
     "invoiceCount_other": "{{count}} facturas"
@@ -3638,7 +3638,7 @@
     },
     "invoiceModal": {
       "title": "Factura manual — {{org}} · {{module}}",
-      "description": "Registra la intención de factura en las notas internas de esta suscripción para auditoría. El documento de factura real se crea en EMP Billing en la siguiente sincronización.",
+      "description": "Registra la intención de factura en las notas internas de esta suscripción para auditoría. El documento de factura real se crea en Pinaka Billing en la siguiente sincronización.",
       "amountLabel": "Importe (en {{currency}})",
       "descriptionLabel": "Descripción",
       "descriptionPlaceholder": "Tarifa de configuración única, desarrollo de función personalizada, etc.",
@@ -3878,7 +3878,7 @@
   },
   "superAdminDashboard": {
     "title": "Panel de la plataforma",
-    "subtitle": "Vista general en tiempo real de toda la plataforma EMP Cloud.",
+    "subtitle": "Vista general en tiempo real de toda la plataforma Pinaka HR.",
     "loading": "Cargando datos de la plataforma...",
     "error": {
       "title": "No se pudieron cargar los datos del panel",
@@ -3966,7 +3966,7 @@
   },
   "healthDashboard": {
     "title": "Estado del servicio",
-    "subtitle": "Estado de salud en tiempo real de todos los servicios del ecosistema EMP Cloud",
+    "subtitle": "Estado de salud en tiempo real de todos los servicios del ecosistema Pinaka HR",
     "refreshing": "Actualizando...",
     "actions": {
       "checking": "Comprobando...",
@@ -4254,7 +4254,7 @@
   },
   "logDashboard": {
     "title": "Panel de registros",
-    "subtitle": "Monitorización en tiempo real de todos los módulos de EMP Cloud",
+    "subtitle": "Monitorización en tiempo real de todos los módulos de Pinaka HR",
     "actions": {
       "refresh": "Actualizar"
     },
@@ -5438,9 +5438,9 @@
     "toast": {
       "success": "Invitación aceptada. Ya puedes iniciar sesión."
     },
-    "logoAlt": "EmpCloud",
+    "logoAlt": "Pinaka HR",
     "heading": "Acepta tu invitación",
-    "subheading": "Establece tu nombre y contraseña para activar tu cuenta de EMP Cloud.",
+    "subheading": "Establece tu nombre y contraseña para activar tu cuenta de Pinaka HR.",
     "loadingInvitation": "Cargando invitación…",
     "form": {
       "firstNameLabel": "Nombre",
@@ -5509,7 +5509,7 @@
   },
   "registerPage": {
     "header": {
-      "title": "Crea tu cuenta de EMP Cloud",
+      "title": "Crea tu cuenta de Pinaka HR",
       "subtitle": "Configura tu organización en minutos"
     },
     "error": {
@@ -6884,11 +6884,11 @@
     },
     "heading": "Claves de API",
     "newKeyButton": "Nueva clave",
-    "description": "Genera claves para el acceso programático a las API de EmpCloud. Una misma clave funciona en EmpCloud y en el módulo Payroll, y hereda los permisos del administrador que la creó.",
+    "description": "Genera claves para el acceso programático a las API de Pinaka HR. Una misma clave funciona en Pinaka HR y en el módulo Payroll, y hereda los permisos del administrador que la creó.",
     "howTo": {
       "title": "Cómo usar tu clave de API",
       "intro": "La clave generada es un <strong>token Bearer</strong>. Envíalo en la cabecera <code>Authorization</code> en cada solicitud a la API, igual que un token de sesión iniciada:",
-      "bulletBothSystems": "<strong>Funciona en ambos sistemas.</strong> El mismo token se autentica frente a las API de EmpCloud y las API del módulo Payroll, sin necesidad de un inicio de sesión o intercambio de tokens aparte.",
+      "bulletBothSystems": "<strong>Funciona en ambos sistemas.</strong> El mismo token se autentica frente a las API de Pinaka HR y las API del módulo Payroll, sin necesidad de un inicio de sesión o intercambio de tokens aparte.",
       "bulletInheritsPermissions": "<strong>Hereda tus permisos.</strong> Una clave solo puede hacer lo que puede hacer el administrador que la creó. Siempre refleja el rol actual de ese administrador: si cambias el rol, el acceso de la clave cambia con él.",
       "bulletShownOnce": "<strong>Se muestra una sola vez.</strong> La clave completa se muestra una única vez al crearla. Guárdala en un lugar seguro (un gestor de secretos); solo conservamos una copia cifrada y no podemos volver a mostrarla.",
       "bulletRevocable": "<strong>Revocable y con caducidad.</strong> Establece una caducidad opcional o revoca una clave en cualquier momento. Las claves revocadas o caducadas dejan de funcionar de inmediato, en todas partes. Trata una clave como una contraseña: cualquiera que la tenga puede actuar con tus permisos."

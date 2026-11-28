@@ -15,8 +15,8 @@ export function forgotPasswordBiometricEmail(params: {
   brandName?: string;
   supportEmail?: string;
 }): string {
-  const brand = params.brandName || "EMP Cloud";
-  const support = params.supportEmail || "support@empcloud.com";
+  const brand = params.brandName || "Pinaka HR";
+  const support = params.supportEmail || "support@pinakasolutions.io";
   const otp = String(params.otp);
   const logo = `${config.baseUrl.replace(/\/+$/, "")}/static/empcloud.png`;
 

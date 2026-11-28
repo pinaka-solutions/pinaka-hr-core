@@ -22,7 +22,7 @@ vi.mock("@tanstack/react-query", () => ({
     if (queryKey[0] === "org-subscriptions") {
       return { data: [{ module_id: 10, status: "active", used_seats: 0, total_seats: 10 }] };
     }
-    return { data: [{ id: 10, slug: "emp-lms", name: "EMP LMS" }] };
+    return { data: [{ id: 10, slug: "emp-lms", name: "Pinaka LMS" }] };
   },
 }));
 
@@ -66,6 +66,6 @@ describe("ModuleAccessPage localization", () => {
     expect(html).toContain("Responsable de RR. HH.");
     expect(html).not.toContain("Enable All");
     expect(html).not.toContain("Disable All");
-    expect(html).not.toContain("EMP LMS");
+    expect(html).not.toContain("Pinaka LMS");
   });
 });

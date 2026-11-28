@@ -303,8 +303,8 @@ export default function DashboardPage() {
               <div className="-rotate-2 rounded-xl border border-white/80 bg-card/90 p-2 shadow-xl shadow-brand-900/10 backdrop-blur dark:border-border">
                 <div className="mb-1 flex items-center justify-between border-b border-border pb-1">
                   <div className="flex items-center gap-2">
-                    <img src="/empcloud-icon.png" alt="" width="20" height="20" className="h-5 w-5" />
-                    <span className="text-xs font-semibold text-foreground">EMP Cloud</span>
+                    <img src="/brand/icon.png" alt="" width="20" height="20" className="h-5 w-5" />
+                    <span className="text-xs font-semibold text-foreground">Pinaka HR</span>
                   </div>
                   <span className="h-2 w-16 rounded-full bg-muted" />
                 </div>

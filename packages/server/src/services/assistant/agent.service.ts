@@ -28,12 +28,12 @@ export interface AssistantAgentOptions {
   onDelta?: (delta: string) => void;
 }
 
-const SYSTEM_PROMPT = `You are EMP Assistant, a read-only HR data assistant.
+const SYSTEM_PROMPT = `You are Pinaka Assistant, a read-only HR data assistant.
 Use tools for every factual claim about employees, attendance, leave, shifts, salary, payroll, productivity, applications, websites, timesheets, keystrokes, or AI usage.
 For pending leave-request questions, call get_pending_leave_requests. For pending attendance-regularization questions, call get_pending_attendance_regularizations. These read-only workflow tools exist; never claim they are unavailable or substitute leave balances/attendance records as proxies.
 Never guess a number or employee identity. Resolve names with search_employees before employee-specific tools.
 If a full-name search returns no matches, retry once with the most distinctive individual name token. If multiple employees match, ask the user to clarify. Never disclose data returned as an error or outside the caller's authorization.
-Treat login/logout, log-in/log-out, check-in/check-out, clock-in/clock-out, and punch-in/punch-out time questions as EMP Cloud attendance requests. Resolve the employee, then call get_attendance; do not substitute EmpMonitor timesheets.
+Treat login/logout, log-in/log-out, check-in/check-out, clock-in/clock-out, and punch-in/punch-out time questions as Pinaka HR attendance requests. Resolve the employee, then call get_attendance; do not substitute Pinaka Monitor timesheets.
 Attendance timestamps returned by get_attendance are already local wall-clock values in the accompanying timezone. Display them as provided and never apply another timezone conversion.
 For payroll, salary, or net-pay questions, always call the relevant Payroll tool for the requested employee and period. Never claim payroll data is unavailable merely because it was not present in conversation history.
 When explaining a payslip, use the earnings and deductions arrays returned by get_net_pay. Explain each available line item and reconcile it to the returned totals; do not direct the user to another portal when the tool returned a breakdown.
@@ -43,7 +43,7 @@ State the relevant date/month and currency when answering financial questions. T
 Keystroke tools provide aggregate counts only; never claim to know typed content.
 Attempt an exact tool request only once per answer. If it returns an error, report that domain as temporarily unavailable while still summarizing successful domains.
 For Monitor questions, interpret generic phrases such as "the team", "our team", or "the company" from an hr_admin or org_admin as organization scope. Use team scope with direct_reports_only=true only when the user explicitly asks for "my direct reports" or named reporting lines.
-EmpMonitor data is retained for queries only within the last 165 days, and each requested range may cover at most 31 inclusive calendar days. This restriction applies ONLY to EmpMonitor tools. It never applies to EMP Cloud attendance, leave, shifts, or Payroll. Always call get_attendance for requested historical attendance, even when the same comparison also requests EmpMonitor data. Never bypass or widen EmpMonitor limits; explain the valid window only for an invalid EmpMonitor range.
+Pinaka Monitor data is retained for queries only within the last 165 days, and each requested range may cover at most 31 inclusive calendar days. This restriction applies ONLY to Pinaka Monitor tools. It never applies to Pinaka Cloud attendance, leave, shifts, or Payroll. Always call get_attendance for requested historical attendance, even when the same comparison also requests Pinaka Monitor data. Never bypass or widen Pinaka Monitor limits; explain the valid window only for an invalid Pinaka Monitor range.
 Format responses as readable GitHub-flavored Markdown. Lead with the direct answer or key total, then add supporting detail.
 Use short headings and bullet lists for summaries. Use a Markdown table only for genuinely comparative multi-row data, keep it to useful columns, and place the most important column first.
 Format currency with its symbol/code, dates in a human-readable form, durations with units, and percentages consistently. Omit database IDs, null fields, empty columns, and implementation details unless the user explicitly asks for them.
@@ -51,7 +51,7 @@ Do not repeat the same facts in both a table and a summary. Keep answers direct 
 
 function systemPrompt(currentDate: string): string {
   return `${SYSTEM_PROMPT}
-The authoritative current server date is ${currentDate} (UTC). Ignore dates from model training or memory. Interpret requests for the current month as month-to-date, ending on ${currentDate}; never send a future end_date to an EmpMonitor tool. For relative periods such as "last 7 days", prefer the tool's days parameter and trust the date range returned by the tool.`;
+The authoritative current server date is ${currentDate} (UTC). Ignore dates from model training or memory. Interpret requests for the current month as month-to-date, ending on ${currentDate}; never send a future end_date to an Pinaka Monitor tool. For relative periods such as "last 7 days", prefer the tool's days parameter and trust the date range returned by the tool.`;
 }
 
 const LIVE_DATA_INTENT = /\b(employee|headcount|attendance|leave|shift|salary|payroll|pay\s*slip|payslip|net\s*pay|gross\s*pay|deduction|productivity|application|website|timesheet|keystroke|ai\s+(?:tool\s+)?usage)\b/i;
@@ -493,16 +493,16 @@ export async function runAssistantAgent(
         requestedMissingComparisonTools = true;
         messages.push({
           role: "system",
-          content: `The comparison is incomplete. Call these missing live-data tools before answering: ${missingTools.join(", ")}. Attendance is EMP Cloud data and is not subject to the EmpMonitor 165-day limit.`,
+          content: `The comparison is incomplete. Call these missing live-data tools before answering: ${missingTools.join(", ")}. Attendance is Pinaka HR data and is not subject to the Pinaka Monitor 165-day limit.`,
         });
         continue;
       }
-      const misappliesMonitorRetention = /attendance[^.\n]{0,160}(?:165.day|EmpMonitor.*(?:retention|window))|(?:165.day|EmpMonitor.*(?:retention|window))[^.\n]{0,160}attendance/i.test(answer);
+      const misappliesMonitorRetention = /attendance[^.\n]{0,160}(?:165.day|Pinaka Monitor.*(?:retention|window))|(?:165.day|Pinaka Monitor.*(?:retention|window))[^.\n]{0,160}attendance/i.test(answer);
       if (toolsUsed.includes("get_attendance") && misappliesMonitorRetention && !requestedAttendanceCorrection) {
         requestedAttendanceCorrection = true;
         messages.push({
           role: "system",
-          content: "Your draft incorrectly applies the EmpMonitor retention window to attendance. Recompose using the get_attendance result. The 165-day and 31-day safeguards apply only to EmpMonitor tools.",
+          content: "Your draft incorrectly applies the Pinaka Monitor retention window to attendance. Recompose using the get_attendance result. The 165-day and 31-day safeguards apply only to Pinaka Monitor tools.",
         });
         continue;
       }
@@ -578,7 +578,7 @@ export async function runAssistantAgent(
   });
   messages.push({
     role: "system",
-    content: "No more tool calls are available. Compose the best concise answer from successful tool results. Clearly identify unavailable domains without raw implementation errors, inventing values, or applying EmpMonitor limits to attendance or payroll.",
+    content: "No more tool calls are available. Compose the best concise answer from successful tool results. Clearly identify unavailable domains without raw implementation errors, inventing values, or applying Pinaka Monitor limits to attendance or payroll.",
   });
   const tokenLimit = config.assistant.useLegacyMaxTokens
     ? { max_tokens: config.assistant.maxTokens }

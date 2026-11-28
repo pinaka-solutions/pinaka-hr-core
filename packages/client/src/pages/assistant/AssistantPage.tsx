@@ -325,7 +325,7 @@ export default function AssistantPage() {
   async function downloadMessageAsPdf(message: ChatMessage, messageIndex: number) {
     if (exportingMessageId) return;
     const question = messages.slice(0, messageIndex).reverse().find((item) => item.role === "user")?.content
-      || "EmpCloud HR Assistant report";
+      || "Pinaka HR HR Assistant report";
     setExportingMessageId(message.id);
     setError(undefined);
     try {

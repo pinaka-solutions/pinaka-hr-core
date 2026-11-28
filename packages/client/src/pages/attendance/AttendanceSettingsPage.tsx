@@ -44,7 +44,7 @@ const ALL_CHANNELS: Channel[] = ["dashboard", "biometric", "app"];
 const CHANNEL_LABEL: Record<Channel, string> = {
   dashboard: "Dashboard (web)",
   biometric: "Biometric devices",
-  app: "EmpCloud mobile app",
+  app: "Pinaka HR mobile app",
 };
 const CHANNEL_META: Record<Channel, { icon: typeof Monitor; card: string; iconBox: string; blob: string }> = {
   dashboard: {
@@ -446,7 +446,7 @@ function TelegramReportSection({
           <Tooltip
             content={t("attendanceSettings.telegramHowTo", {
               defaultValue:
-                "Send /start to the EMP Cloud bot (in a direct message, or a group it has been added to) and it replies with the chat ID. Paste it here — you can add multiple.",
+                "Send /start to the Pinaka HR bot (in a direct message, or a group it has been added to) and it replies with the chat ID. Paste it here — you can add multiple.",
             })}
           />
           </div>

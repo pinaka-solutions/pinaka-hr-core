@@ -28,6 +28,7 @@ import {
   type NavItem,
 } from "./navigation.config";
 import { usePermissions } from "@/lib/use-permissions";
+import { SourceNotice } from "@/components/SourceNotice";
 import { useViewModeStore, hasAnyAdminPermission } from "@/lib/use-view-mode";
 import { ViewModeToggle } from "./ViewModeToggle";
 import { ThemeToggle } from "./ThemeToggle";
@@ -173,7 +174,7 @@ export default function DashboardLayout() {
     >
       <Link
         to="/"
-        title={isCollapsed ? "EMP Cloud" : undefined}
+        title={isCollapsed ? "Pinaka HR" : undefined}
         className={`block border-b border-border hover:bg-background transition-colors ${
           isCollapsed ? "p-2" : "px-3 py-2"
         }`}
@@ -184,8 +185,8 @@ export default function DashboardLayout() {
           // sidebar. Square asset is shared with the favicon.
           <div className="flex justify-center">
             <img
-              src="/empcloud-icon.png"
-              alt="EmpCloud"
+              src="/brand/icon.png"
+              alt="Pinaka HR"
               className="h-9 w-9 object-contain"
             />
           </div>
@@ -195,8 +196,8 @@ export default function DashboardLayout() {
           // misaligned left-hugging stack.
           <div className="flex flex-col items-center gap-0.5">
             <img
-              src="/empcloud-logo.png"
-              alt="EmpCloud"
+              src="/brand/logo.png"
+              alt="Pinaka HR"
               className="h-9 w-auto max-w-full object-contain"
             />
             <p className="text-xs text-muted-foreground truncate w-full text-center">
@@ -283,6 +284,7 @@ export default function DashboardLayout() {
           <LogOut className="h-4 w-4 flex-shrink-0" />
           {!isCollapsed && t('nav.signOut')}
         </button>
+        {!isCollapsed && <SourceNotice className="mt-2 px-3" />}
       </div>
     </div>
   );

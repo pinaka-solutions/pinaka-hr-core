@@ -8,10 +8,10 @@ import { discoveredPaths } from "./route-recorder.js";
 const spec = {
   openapi: "3.0.3",
   info: {
-    title: "EMP Cloud API",
+    title: "Pinaka HR API",
     version: "1.0.0",
     description:
-      "Master identity, subscription, and gateway platform for the EMP HRMS ecosystem. Serves as the OAuth2/OIDC authorization server and module registry for all sub-modules.",
+      "Master identity, subscription, and gateway platform for the Pinaka HR suite. Serves as the OAuth2/OIDC authorization server and module registry for all sub-modules.",
   },
   servers: [
     { url: process.env.BASE_URL || "http://localhost:3000", description: "Current server" },
@@ -1225,7 +1225,7 @@ export function swaggerUIHandler(_req: Request, res: Response) {
     ].join("; "),
   );
   res.send(`<!DOCTYPE html>
-<html><head><title>EMP Cloud API</title>
+<html><head><title>Pinaka HR API</title>
 <link rel="stylesheet" href="/api/docs/ui/swagger-ui.css?v=5.32.6">
 </head><body>
 <div id="swagger-ui"></div>

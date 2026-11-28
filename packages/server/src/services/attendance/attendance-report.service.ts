@@ -191,7 +191,7 @@ export async function buildDailyAttendanceReport(
   const rule = "=".repeat(64);
   const thin = "-".repeat(64);
 
-  L.push("EMP CLOUD — DAILY ATTENDANCE REPORT");
+  L.push("PINAKA HR — DAILY ATTENDANCE REPORT");
   L.push(rule);
   L.push(`Organization : ${org?.name ?? `Org #${orgId}`}`);
   L.push(`Date         : ${fmtDateLong(dateIso)}`);
@@ -267,7 +267,7 @@ export async function buildDailyAttendanceReport(
   }
 
   L.push(rule);
-  L.push("This is a system-generated report from EMP Cloud.");
+  L.push("This is a system-generated report from Pinaka HR.");
 
   return {
     date: dateIso,

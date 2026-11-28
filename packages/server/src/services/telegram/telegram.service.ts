@@ -66,7 +66,7 @@ export function initTelegramBot(): void {
     const chatId = ctx.chat?.id;
     const isGroup = ctx.chat?.type === "group" || ctx.chat?.type === "supergroup";
     await ctx.reply(
-      `👋 EMP Cloud Attendance Bot\n\n` +
+      `👋 Pinaka HR Attendance Bot\n\n` +
         `This ${isGroup ? "group's" : "chat's"} ID is:\n` +
         `${chatId}\n\n` +
         `Add this ID under Attendance Settings → Telegram Report to receive the daily attendance report here.`,

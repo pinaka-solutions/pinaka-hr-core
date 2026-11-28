@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { cn } from "@/lib/utils";
+import { SourceNotice } from "@/components/SourceNotice";
 
 type AuthPageShellProps = {
   title: ReactNode;
@@ -40,8 +41,8 @@ export function AuthPageShell({
       >
         <header className="mb-5 text-center">
           <img
-            src="/empcloud-logo.png"
-            alt="EMP Cloud"
+            src="/brand/logo.png"
+            alt="Pinaka HR"
             width={180}
             height={48}
             className="mx-auto h-11 w-auto"
@@ -53,6 +54,7 @@ export function AuthPageShell({
         </header>
 
         <div className="rounded-lg border border-border bg-card p-5 shadow-sm sm:p-6">{children}</div>
+        <SourceNotice className="mt-4 text-center" />
       </section>
     </main>
   );

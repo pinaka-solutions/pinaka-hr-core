@@ -566,7 +566,7 @@ export default function InvoicesAdminPage() {
           <p className="text-sm text-muted-foreground mb-3">
             Records a payment for the full outstanding amount{" "}
             <strong>{fmtMoney(Number(payTarget.amount_due), payTarget.currency, locale)}</strong> against{" "}
-            <strong>{payTarget.invoice_number}</strong>. emp-billing will flip the status to paid
+            <strong>{payTarget.invoice_number}</strong>. Pinaka Billing will flip the status to paid
             and notify the customer (if email is configured).
           </p>
           <Field label={t("invoicesAdmin.markPaid.methodLabel")}>

@@ -468,7 +468,7 @@ function buildArticleRows(context: SeedContext): Array<Record<string, unknown>> 
       not_helpful_count: 5,
     }),
     article(8, {
-      title: "Resetting your EMP Cloud password",
+      title: "Resetting your Pinaka HR password",
       slug: `${ARTICLE_SLUG_PREFIX}resetting-your-password`,
       category: "it",
       content:

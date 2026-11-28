@@ -38,3 +38,7 @@ packages/server/logs/
 # Claude Code agent worktrees / local settings (never commit)
 .claude/worktrees/
 .claude/settings.local.json
+
+# Pinaka brand assets
+!brand/*.png
+!packages/client/public/brand/*.png

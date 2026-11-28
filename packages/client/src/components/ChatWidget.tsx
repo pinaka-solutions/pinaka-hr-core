@@ -345,7 +345,7 @@ export default function ChatWidget() {
         className={`fixed z-[9999] flex flex-col items-center gap-1 group touch-none select-none ${
           launcherPos ? "" : "bottom-20 right-6"
         } ${isDragging ? "cursor-grabbing" : "cursor-grab"}`}
-        title="EMP AI — Your HR Assistant (drag to move)"
+        title="Pinaka AI — Your HR Assistant (drag to move)"
       >
         <div
           className={`relative h-14 w-14 rounded-full bg-gradient-to-br from-violet-500 to-purple-600 text-white shadow-lg shadow-violet-300 flex items-center justify-center ${
@@ -360,7 +360,7 @@ export default function ChatWidget() {
             <span className="absolute inset-0 rounded-full bg-purple-500" />
           </span>
         </div>
-        <span className="text-[10px] font-semibold text-purple-600 bg-white px-2 py-0.5 rounded-full shadow-sm border border-purple-100">EMP AI</span>
+        <span className="text-[10px] font-semibold text-purple-600 bg-white px-2 py-0.5 rounded-full shadow-sm border border-purple-100">Pinaka AI</span>
       </button>
     );
   }
@@ -374,7 +374,7 @@ export default function ChatWidget() {
             <Sparkles className="h-4 w-4 text-white" />
           </div>
           <div>
-            <h3 className="text-sm font-semibold text-white">EMP AI &mdash; Your HR Assistant</h3>
+            <h3 className="text-sm font-semibold text-white">Pinaka AI &mdash; Your HR Assistant</h3>
             <p className="text-[10px] text-white/70">
               {aiStatus?.engine === "ai" ? "AI-powered" : "Basic mode"}{" "}
               <span className="inline-block ml-1">

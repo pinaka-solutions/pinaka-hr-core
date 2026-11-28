@@ -11,7 +11,7 @@
    Values are HSL channels (no hsl() wrapper) so Tailwind can apply opacity.
 --------------------------------------------------------------------------- */
 :root {
-  --background: 214 100% 98%;       /* cool blue-white — EMP Cloud canvas */
+  --background: 214 100% 98%;       /* cool blue-white — Pinaka Cloud canvas */
   --foreground: 222 47% 11%;        /* gray-900 — primary text */
   --card: 0 0% 100%;                /* white — surfaces/cards */
   --card-foreground: 222 47% 11%;
