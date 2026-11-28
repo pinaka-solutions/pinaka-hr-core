@@ -61,8 +61,8 @@ export async function up(knex: Knex): Promise<void> {
       t.timestamp("created_at").defaultTo(knex.fn.now());
       t.timestamp("updated_at").defaultTo(knex.fn.now());
 
-      t.index(["organization_id", "entity_type", "is_active"]);
-      t.unique(["organization_id", "entity_type", "field_key"]);
+      t.index(["organization_id", "entity_type", "is_active"], "cfd_org_entity_active_idx"); // default name exceeds MySQL's 64 chars
+      t.unique(["organization_id", "entity_type", "field_key"], "cfd_org_entity_field_key_unique");
     });
   }
 

@@ -8,7 +8,7 @@ export async function up(knex: Knex): Promise<void> {
   if (!(await knex.schema.hasTable("anonymous_feedback"))) {
     await knex.schema.createTable("anonymous_feedback", (t) => {
       t.increments("id").unsigned().primary();
-      t.integer("organization_id")
+      t.bigInteger("organization_id")
         .unsigned()
         .notNullable()
         .references("id")
@@ -37,7 +37,7 @@ export async function up(knex: Knex): Promise<void> {
         .notNullable()
         .defaultTo("new");
       t.text("admin_response").nullable();
-      t.integer("responded_by")
+      t.bigInteger("responded_by")
         .unsigned()
         .nullable()
         .references("id")

@@ -73,6 +73,7 @@ export async function runAllMigrations(db: Knex): Promise<void> {
 
   let ranCount = 0;
   let skippedCount = 0;
+  const failed: string[] = [];
   for (const file of sortedFiles) {
     const key = file.replace(/\.(ts|js)$/, "");
     if (applied.has(key)) {
@@ -99,6 +100,7 @@ export async function runAllMigrations(db: Knex): Promise<void> {
         skippedCount++;
       } else {
         logger.warn(`Migration ${file}: ${err.message}`);
+        failed.push(file);
       }
     }
   }
@@ -106,4 +108,9 @@ export async function runAllMigrations(db: Knex): Promise<void> {
   logger.info(
     `Auto-migration complete (${sortedFiles.length} scanned, ${ranCount} applied, ${skippedCount} already up to date)`,
   );
+  // Upstream only warned, so a fresh DB silently lacked whole features (helpdesk,
+  // assets, ...). Fail after trying everything, so deploys and boots notice.
+  if (failed.length) {
+    throw new Error(`${failed.length} migration(s) failed: ${failed.join(", ")}`);
+  }
 }

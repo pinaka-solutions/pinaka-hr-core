@@ -9,13 +9,13 @@ export async function up(knex: Knex): Promise<void> {
   if (!(await knex.schema.hasTable("helpdesk_tickets"))) {
     await knex.schema.createTable("helpdesk_tickets", (t) => {
       t.increments("id").unsigned().primary();
-      t.integer("organization_id")
+      t.bigInteger("organization_id")
         .unsigned()
         .notNullable()
         .references("id")
         .inTable("organizations")
         .onDelete("CASCADE");
-      t.integer("raised_by")
+      t.bigInteger("raised_by")
         .unsigned()
         .notNullable()
         .references("id")
@@ -46,7 +46,7 @@ export async function up(knex: Knex): Promise<void> {
       ])
         .notNullable()
         .defaultTo("open");
-      t.integer("assigned_to")
+      t.bigInteger("assigned_to")
         .unsigned()
         .nullable()
         .references("id")
@@ -82,13 +82,13 @@ export async function up(knex: Knex): Promise<void> {
         .references("id")
         .inTable("helpdesk_tickets")
         .onDelete("CASCADE");
-      t.integer("organization_id")
+      t.bigInteger("organization_id")
         .unsigned()
         .notNullable()
         .references("id")
         .inTable("organizations")
         .onDelete("CASCADE");
-      t.integer("user_id")
+      t.bigInteger("user_id")
         .unsigned()
         .notNullable()
         .references("id")
@@ -107,7 +107,7 @@ export async function up(knex: Knex): Promise<void> {
   if (!(await knex.schema.hasTable("knowledge_base_articles"))) {
     await knex.schema.createTable("knowledge_base_articles", (t) => {
       t.increments("id").unsigned().primary();
-      t.integer("organization_id")
+      t.bigInteger("organization_id")
         .unsigned()
         .notNullable()
         .references("id")
@@ -131,7 +131,7 @@ export async function up(knex: Knex): Promise<void> {
       t.integer("view_count").unsigned().notNullable().defaultTo(0);
       t.integer("helpful_count").unsigned().notNullable().defaultTo(0);
       t.integer("not_helpful_count").unsigned().notNullable().defaultTo(0);
-      t.integer("author_id")
+      t.bigInteger("author_id")
         .unsigned()
         .notNullable()
         .references("id")
@@ -139,7 +139,7 @@ export async function up(knex: Knex): Promise<void> {
         .onDelete("CASCADE");
       t.timestamp("created_at").defaultTo(knex.fn.now());
       t.timestamp("updated_at").defaultTo(knex.fn.now());
-      t.index(["organization_id", "is_published", "category"]);
+      t.index(["organization_id", "is_published", "category"], "kb_articles_org_published_category_idx");
       t.unique(["organization_id", "slug"]);
     });
   }

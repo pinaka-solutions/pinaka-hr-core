@@ -276,42 +276,26 @@ async function seed() {
   // --- Create Super Admin User ---
   const existingSuperAdmin = await db("users").where({ email: SUPER_ADMIN_EMAIL }).first();
   if (!existingSuperAdmin) {
-    // Create a platform-level organization for the super admin
-    let platformOrgId: number;
-    const existingPlatformOrg = await db("organizations").where({ slug: "empcloud-platform" }).first();
-    if (existingPlatformOrg) {
-      platformOrgId = existingPlatformOrg.id;
-    } else {
-      [platformOrgId] = await db("organizations").insert({
-        name: "EMP Cloud Platform",
-        legal_name: "EMP Cloud Platform",
-        slug: "empcloud-platform",
+    // Super admins live in the reserved organization_id 0 (migration 036). Upstream
+    // instead created a "platform" org via a `slug` column that doesn't exist, so the
+    // seed always failed here. org 0 has no organizations row, hence FK checks off.
+    const superAdminPassword = await hashPassword(SUPER_ADMIN_PASSWORD);
+    await db.transaction(async (trx) => {
+      await trx.raw("SET FOREIGN_KEY_CHECKS = 0");
+      await trx("users").insert({
+        organization_id: 0,
+        first_name: "Super",
+        last_name: "Admin",
         email: SUPER_ADMIN_EMAIL,
-        timezone: "Asia/Kolkata",
-        country: "IN",
-        language: "en",
-        current_user_count: 1,
-        total_allowed_user_count: 10,
-        is_active: true,
+        password: superAdminPassword,
+        role: "super_admin",
+        designation: "Platform Administrator",
+        status: 1,
+        date_of_joining: "2025-01-01",
         created_at: new Date(),
         updated_at: new Date(),
       });
-    }
-
-    const superAdminPassword = await hashPassword(SUPER_ADMIN_PASSWORD);
-    await db("users").insert({
-      organization_id: platformOrgId,
-      first_name: "Super",
-      last_name: "Admin",
-      email: SUPER_ADMIN_EMAIL,
-      password: superAdminPassword,
-      role: "super_admin",
-      designation: "Platform Administrator",
-      status: 1,
-      is_active: true,
-      date_of_joining: "2025-01-01",
-      created_at: new Date(),
-      updated_at: new Date(),
+      await trx.raw("SET FOREIGN_KEY_CHECKS = 1");
     });
     logger.info(`Super admin created: ${SUPER_ADMIN_EMAIL}`);
     if (!process.env.SUPER_ADMIN_PASSWORD) {

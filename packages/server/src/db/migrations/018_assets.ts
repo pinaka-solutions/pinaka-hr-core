@@ -9,7 +9,7 @@ export async function up(knex: Knex): Promise<void> {
   if (!(await knex.schema.hasTable("asset_categories"))) {
     await knex.schema.createTable("asset_categories", (t) => {
       t.increments("id").unsigned().primary();
-      t.integer("organization_id")
+      t.bigInteger("organization_id")
         .unsigned()
         .notNullable()
         .references("id")
@@ -28,7 +28,7 @@ export async function up(knex: Knex): Promise<void> {
   if (!(await knex.schema.hasTable("assets"))) {
     await knex.schema.createTable("assets", (t) => {
       t.increments("id").unsigned().primary();
-      t.integer("organization_id")
+      t.bigInteger("organization_id")
         .unsigned()
         .notNullable()
         .references("id")
@@ -63,14 +63,14 @@ export async function up(knex: Knex): Promise<void> {
         .notNullable()
         .defaultTo("new");
       t.string("location_name", 200).nullable();
-      t.integer("assigned_to")
+      t.bigInteger("assigned_to")
         .unsigned()
         .nullable()
         .references("id")
         .inTable("users")
         .onDelete("SET NULL");
       t.datetime("assigned_at").nullable();
-      t.integer("assigned_by")
+      t.bigInteger("assigned_by")
         .unsigned()
         .nullable()
         .references("id")
@@ -97,7 +97,7 @@ export async function up(knex: Knex): Promise<void> {
         .references("id")
         .inTable("assets")
         .onDelete("CASCADE");
-      t.integer("organization_id")
+      t.bigInteger("organization_id")
         .unsigned()
         .notNullable()
         .references("id")
@@ -113,19 +113,19 @@ export async function up(knex: Knex): Promise<void> {
         "damaged",
         "updated",
       ]).notNullable();
-      t.integer("from_user_id")
+      t.bigInteger("from_user_id")
         .unsigned()
         .nullable()
         .references("id")
         .inTable("users")
         .onDelete("SET NULL");
-      t.integer("to_user_id")
+      t.bigInteger("to_user_id")
         .unsigned()
         .nullable()
         .references("id")
         .inTable("users")
         .onDelete("SET NULL");
-      t.integer("performed_by")
+      t.bigInteger("performed_by")
         .unsigned()
         .notNullable()
         .references("id")
