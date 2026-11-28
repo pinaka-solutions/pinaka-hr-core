@@ -16,8 +16,10 @@ const SUPER_ADMIN_PASSWORD =
   process.env.SUPER_ADMIN_PASSWORD || (await import("node:crypto")).randomBytes(18).toString("base64url");
 
 async function seed() {
-  // This seed creates a demo org whose users share a known password: never in production by accident.
-  if (process.env.NODE_ENV === "production" && process.env.ALLOW_DEMO_SEED !== "true") {
+  // SEED_DEMO=false seeds only platform data (modules, OAuth clients, super admin): use it in production.
+  // The demo org's users share a known password, so it never runs in production by accident.
+  const DEMO = process.env.SEED_DEMO !== "false";
+  if (DEMO && process.env.NODE_ENV === "production" && process.env.ALLOW_DEMO_SEED !== "true") {
     logger.error("Refusing to run the demo seed in production (set ALLOW_DEMO_SEED=true to override)");
     process.exit(1);
   }
@@ -36,6 +38,8 @@ async function seed() {
   logger.info("Migrations applied");
 
   // --- Create Demo Organization ---
+  let orgId = 0;
+  if (DEMO) {
   const existingOrg = await db("organizations").where({ name: "TechNova Solutions Pvt. Ltd." }).first();
   if (existingOrg) {
     logger.info("Seed data already exists, skipping");
@@ -43,7 +47,7 @@ async function seed() {
     return;
   }
 
-  const [orgId] = await db("organizations").insert({
+  [orgId] = await db("organizations").insert({
     name: "TechNova Solutions Pvt. Ltd.",
     legal_name: "TechNova Solutions Private Limited",
     email: "admin@technova.in",
@@ -102,6 +106,7 @@ async function seed() {
     });
   }
   logger.info("Users created (password: Welcome@123)");
+  } // DEMO
 
   // --- Create Modules ---
   // api_url is used by module-sync to call each module's /users/sync endpoint
@@ -167,6 +172,7 @@ async function seed() {
   logger.info("Module features created");
 
   // --- Create Subscriptions for Demo Org ---
+  if (DEMO) {
   const now = new Date();
   const oneMonthLater = new Date(now);
   oneMonthLater.setMonth(oneMonthLater.getMonth() + 1);
@@ -215,6 +221,7 @@ async function seed() {
     }
   }
   logger.info("Subscriptions & seats created");
+  } // DEMO
 
   // --- Register OAuth Clients ---
   const oauthClients = [
@@ -306,7 +313,7 @@ async function seed() {
   }
 
   logger.info("=== Seed complete ===");
-  logger.info("Login: ananya@technova.in / Welcome@123");
+  if (DEMO) logger.info("Login: ananya@technova.in / Welcome@123");
   logger.info(`Super Admin: ${SUPER_ADMIN_EMAIL}`);
   await closeDB();
 }

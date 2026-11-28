@@ -1,5 +1,5 @@
 # =============================================================================
-# EMP Cloud — Client Dockerfile (multi-stage, production)
+# Pinaka HR — Client Dockerfile (multi-stage, production)
 # =============================================================================
 
 # --- Build stage ---
@@ -7,7 +7,7 @@ FROM node:20-alpine AS builder
 RUN corepack enable && corepack prepare pnpm@9 --activate
 WORKDIR /app
 
-COPY package.json pnpm-workspace.yaml pnpm-lock.yaml ./
+COPY package.json pnpm-workspace.yaml pnpm-lock.yaml tsconfig.json ./
 COPY packages/shared/package.json packages/shared/
 COPY packages/client/package.json packages/client/
 RUN pnpm install --frozen-lockfile
