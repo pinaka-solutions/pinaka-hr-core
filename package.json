@@ -21,6 +21,6 @@
     "generate-keys": "pnpm --filter @empcloud/server generate-keys"
   },
   "devDependencies": {
-    "@playwright/test": "^1.58.2"
+    "@playwright/test": "^1.65.1"
   }
 }
