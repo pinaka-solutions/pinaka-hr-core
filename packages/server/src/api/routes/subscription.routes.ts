@@ -18,6 +18,7 @@ import {
   AuditAction,
 } from "@empcloud/shared";
 import { paramInt, param } from "../../utils/params.js";
+import { timingSafeEqual } from "../../utils/crypto.js";
 
 const router = Router();
 
@@ -303,18 +304,20 @@ router.post("/disable-module-all", authenticate, requirePermission("modules_acce
 // POST /api/v1/subscriptions/seat-webhook — Module reports a seat change (module → EmpCloud)
 router.post("/seat-webhook", async (req: Request, res: Response, next: NextFunction) => {
   try {
-    // Authenticate via API key (skip if no key configured — dev mode)
-    const expectedKey = process.env.MODULE_SYNC_API_KEY || process.env.BILLING_API_KEY || "";
-    if (expectedKey) {
-      const apiKey = req.headers["x-api-key"] as string;
-      if (!apiKey || apiKey !== expectedKey) {
-        return res.status(401).json({ success: false, message: "Invalid API key" });
-      }
-    }
-
     const { module_slug, empcloud_user_id, organization_id, action } = req.body;
     if (!module_slug || !empcloud_user_id || !organization_id || !action) {
       return res.status(400).json({ success: false, message: "Missing required fields" });
+    }
+
+    // Authenticate with the reporting module's own key. Fail closed: upstream skipped
+    // the check when no key was configured, letting anyone change any org's seats.
+    const expectedKey = await moduleSyncService.getModuleSyncKey({ slug: String(module_slug) });
+    const apiKey = (req.headers["x-api-key"] as string) || "";
+    if (!expectedKey) {
+      return res.status(500).json({ success: false, message: "Seat webhook authentication not configured" });
+    }
+    if (!timingSafeEqual(apiKey, expectedKey)) {
+      return res.status(401).json({ success: false, message: "Invalid API key" });
     }
 
     await moduleSyncService.handleModuleSeatWebhook({ module_slug, empcloud_user_id, organization_id, action });

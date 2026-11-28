@@ -30,6 +30,16 @@ async function getModuleApiUrl(moduleId: number): Promise<string | null> {
   return mod?.api_url || null;
 }
 
+/**
+ * Key for core <-> module sync calls: the module's own `modules.webhook_secret`,
+ * falling back to the shared env key. Per-module secrets mean one leaked key
+ * can't be replayed against every other module.
+ */
+export async function getModuleSyncKey(where: { id: number } | { slug: string }): Promise<string> {
+  const mod = await getDB()("modules").where(where).first();
+  return mod?.webhook_secret || process.env.MODULE_SYNC_API_KEY || process.env.BILLING_API_KEY || "";
+}
+
 // ---------------------------------------------------------------------------
 // Build user payload for sync
 // ---------------------------------------------------------------------------
@@ -126,14 +136,8 @@ export async function enableUserForModule(
   if (apiUrl) {
     try {
       const payload = await buildSyncPayload(orgId, userId);
-      const apiKey = process.env.MODULE_SYNC_API_KEY || process.env.BILLING_API_KEY || "";
-      const keySource = process.env.MODULE_SYNC_API_KEY
-        ? "MODULE_SYNC_API_KEY"
-        : (process.env.BILLING_API_KEY ? "BILLING_API_KEY" : "NONE");
-      const mask = (s: string) => (s ? `${s.slice(0, 4)}…${s.slice(-4)} (len=${s.length})` : "<empty>");
-      logger.info(
-        `Module sync → module=${moduleId} url=${apiUrl}/users/sync keySource=${keySource} key=${mask(apiKey)}`,
-      );
+      const apiKey = await getModuleSyncKey({ id: moduleId });
+      logger.info(`Module sync → module=${moduleId} url=${apiUrl}/users/sync key=${apiKey ? "set" : "<empty>"}`);
       const resp = await fetch(`${apiUrl}/users/sync`, {
         method: "POST",
         headers: { "Content-Type": "application/json", "x-api-key": apiKey },
@@ -178,7 +182,7 @@ export async function disableUserForModule(
   const apiUrl = await getModuleApiUrl(moduleId);
   if (apiUrl) {
     try {
-      const apiKey = process.env.MODULE_SYNC_API_KEY || process.env.BILLING_API_KEY || "";
+      const apiKey = await getModuleSyncKey({ id: moduleId });
       const resp = await fetch(`${apiUrl}/users/sync/${userId}`, {
         method: "DELETE",
         headers: { "x-api-key": apiKey },

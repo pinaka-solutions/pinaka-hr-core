@@ -9,7 +9,18 @@ import { logger } from "../utils/logger.js";
 import { hashPassword, generateClientId, generateClientSecret, hashToken } from "../utils/crypto.js";
 import { DEFAULT_MODULES } from "@empcloud/shared";
 
+// Super admin comes from env; with no password set, a random one is printed once.
+// (Upstream hardcoded admin@empcloud.com / SuperAdmin@2026.)
+const SUPER_ADMIN_EMAIL = process.env.SUPER_ADMIN_EMAIL || "admin@pinakasolutions.io";
+const SUPER_ADMIN_PASSWORD =
+  process.env.SUPER_ADMIN_PASSWORD || (await import("node:crypto")).randomBytes(18).toString("base64url");
+
 async function seed() {
+  // This seed creates a demo org whose users share a known password: never in production by accident.
+  if (process.env.NODE_ENV === "production" && process.env.ALLOW_DEMO_SEED !== "true") {
+    logger.error("Refusing to run the demo seed in production (set ALLOW_DEMO_SEED=true to override)");
+    process.exit(1);
+  }
   await initDB();
   const db = getDB();
 
@@ -263,7 +274,7 @@ async function seed() {
   logger.info("OAuth clients registered");
 
   // --- Create Super Admin User ---
-  const existingSuperAdmin = await db("users").where({ email: "admin@empcloud.com" }).first();
+  const existingSuperAdmin = await db("users").where({ email: SUPER_ADMIN_EMAIL }).first();
   if (!existingSuperAdmin) {
     // Create a platform-level organization for the super admin
     let platformOrgId: number;
@@ -275,7 +286,7 @@ async function seed() {
         name: "EMP Cloud Platform",
         legal_name: "EMP Cloud Platform",
         slug: "empcloud-platform",
-        email: "admin@empcloud.com",
+        email: SUPER_ADMIN_EMAIL,
         timezone: "Asia/Kolkata",
         country: "IN",
         language: "en",
@@ -287,12 +298,12 @@ async function seed() {
       });
     }
 
-    const superAdminPassword = await hashPassword("SuperAdmin@2026");
+    const superAdminPassword = await hashPassword(SUPER_ADMIN_PASSWORD);
     await db("users").insert({
       organization_id: platformOrgId,
       first_name: "Super",
       last_name: "Admin",
-      email: "admin@empcloud.com",
+      email: SUPER_ADMIN_EMAIL,
       password: superAdminPassword,
       role: "super_admin",
       designation: "Platform Administrator",
@@ -302,14 +313,17 @@ async function seed() {
       created_at: new Date(),
       updated_at: new Date(),
     });
-    logger.info("Super admin created: admin@empcloud.com / SuperAdmin@2026");
+    logger.info(`Super admin created: ${SUPER_ADMIN_EMAIL}`);
+    if (!process.env.SUPER_ADMIN_PASSWORD) {
+      logger.info(`Generated super admin password (shown once, store it now): ${SUPER_ADMIN_PASSWORD}`);
+    }
   } else {
     logger.info("Super admin already exists, skipping");
   }
 
   logger.info("=== Seed complete ===");
   logger.info("Login: ananya@technova.in / Welcome@123");
-  logger.info("Super Admin: admin@empcloud.com / SuperAdmin@2026");
+  logger.info(`Super Admin: ${SUPER_ADMIN_EMAIL}`);
   await closeDB();
 }
 
