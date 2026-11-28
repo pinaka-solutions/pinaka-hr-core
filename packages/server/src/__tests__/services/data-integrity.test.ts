@@ -20,6 +20,7 @@ describe("Data Integrity - Database Verification", () => {
       const orphans = await db("users")
         .leftJoin("organizations", "users.organization_id", "organizations.id")
         .whereNull("organizations.id")
+        .where("users.organization_id", "!=", 0) // org 0 is reserved for super admins (migration 036)
         .select("users.id", "users.email");
       expect(orphans).toHaveLength(0);
     });

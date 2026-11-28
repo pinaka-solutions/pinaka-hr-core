@@ -14,6 +14,7 @@ vi.mock("../services/billing/billing-integration.service", () => ({
 }));
 vi.mock("../services/subscription/pricing", () => ({
   getPricePerSeat: vi.fn().mockReturnValue(100),
+  getEffectivePricePerSeat: vi.fn().mockResolvedValue(100),
   getOrgCurrency: vi.fn().mockResolvedValue("INR"),
 }));
 

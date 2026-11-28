@@ -12,42 +12,31 @@
  * @param holidays  - Array of holiday dates (as Date objects or ISO strings)
  * @returns Number of working days
  */
+/** Calendar day key: "YYYY-MM-DD" strings as written, Dates by their UTC day. */
+function dayKey(value: Date | string): string {
+  if (typeof value === "string" && /^\d{4}-\d{2}-\d{2}/.test(value)) return value.slice(0, 10);
+  return new Date(value).toISOString().slice(0, 10);
+}
+
 export function calculateWorkingDays(
   startDate: Date | string,
   endDate: Date | string,
   holidays: (Date | string)[] = [],
 ): number {
-  const start = new Date(startDate);
-  const end = new Date(endDate);
+  // Work on calendar days in UTC so the result never depends on the server's
+  // timezone (the old local/UTC mix shifted holidays by a day outside UTC).
+  const current = new Date(`${dayKey(startDate)}T00:00:00Z`);
+  const end = new Date(`${dayKey(endDate)}T00:00:00Z`);
+  if (end < current) return 0;
 
-  // Normalize to midnight
-  start.setHours(0, 0, 0, 0);
-  end.setHours(0, 0, 0, 0);
-
-  if (end < start) return 0;
-
-  // Build a Set of holiday date strings for O(1) lookup
-  const holidaySet = new Set<string>(
-    holidays.map((h) => {
-      const d = new Date(h);
-      d.setHours(0, 0, 0, 0);
-      return d.toISOString().slice(0, 10); // "YYYY-MM-DD"
-    }),
-  );
-
+  const holidaySet = new Set(holidays.map(dayKey));
   let workingDays = 0;
-  const current = new Date(start);
-
   while (current <= end) {
-    const dayOfWeek = current.getDay(); // 0 = Sun, 6 = Sat
-    const dateKey = current.toISOString().slice(0, 10);
-
-    if (dayOfWeek !== 0 && dayOfWeek !== 6 && !holidaySet.has(dateKey)) {
+    const dayOfWeek = current.getUTCDay(); // 0 = Sun, 6 = Sat
+    if (dayOfWeek !== 0 && dayOfWeek !== 6 && !holidaySet.has(current.toISOString().slice(0, 10))) {
       workingDays++;
     }
-
-    current.setDate(current.getDate() + 1);
+    current.setUTCDate(current.getUTCDate() + 1);
   }
-
   return workingDays;
 }

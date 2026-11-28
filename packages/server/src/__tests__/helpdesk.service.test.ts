@@ -448,9 +448,14 @@ describe("helpdesk.service", () => {
       await expect(closeTicket(1, 1)).rejects.toThrow("resolution comment is required");
     });
 
-    it("closes ticket with resolved_at when not previously resolved", async () => {
+    it("refuses to close a ticket that isn't resolved yet (#1380)", async () => {
+      chain._firstResult = { id: 1, status: "in_progress", raised_by: 10, subject: "T", resolved_at: null };
+      await expect(closeTicket(1, 1)).rejects.toThrow("Ticket must be resolved before closing");
+    });
+
+    it("fills in resolved_at when a resolved ticket lacks it", async () => {
       chain._firstResult = {
-        id: 1, status: "in_progress", raised_by: 10, subject: "T", resolved_at: null,
+        id: 1, status: "resolved", raised_by: 10, subject: "T", resolved_at: null,
       };
       chain._result = [{ count: 1 }]; // has comments
 

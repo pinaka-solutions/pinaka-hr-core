@@ -163,6 +163,7 @@ describe("wellness.service", () => {
       chain.first.mockImplementation(() => {
         callCount++;
         if (callCount === 1) return { id: 1, max_participants: 10, enrolled_count: 2, is_active: true };
+        if (callCount === 3) return { id: 50 }; // read-back after insert (#1384)
         return undefined; // no existing enrollment
       });
       chain.insert.mockReturnValue([50]);
@@ -177,6 +178,7 @@ describe("wellness.service", () => {
       chain.first.mockImplementation(() => {
         callCount++;
         if (callCount === 1) return { id: 1, max_participants: null, enrolled_count: 100, is_active: true };
+        if (callCount === 3) return { id: 51 }; // read-back after insert (#1384)
         return undefined;
       });
       chain.insert.mockReturnValue([51]);
