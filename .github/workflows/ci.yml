@@ -34,6 +34,20 @@ jobs:
           cache: pnpm
       - run: pnpm install
       - run: pnpm --filter @empcloud/shared build
+      - name: Prepare test database
+        # Many server tests connect as the `empcloud` MySQL user (upstream's dev setup)
+        # and expect migrated tables plus the demo seed.
+        env:
+          DB_HOST: 127.0.0.1
+          DB_PORT: 3306
+          DB_USER: root
+          DB_PASSWORD: secret
+          DB_NAME: empcloud
+          NODE_ENV: test
+        run: |
+          mysql -h 127.0.0.1 -u root -psecret -e "CREATE USER IF NOT EXISTS 'empcloud'@'%' IDENTIFIED BY 'secret'; GRANT ALL PRIVILEGES ON *.* TO 'empcloud'@'%'; FLUSH PRIVILEGES;"
+          pnpm --filter @empcloud/server migrate
+          pnpm --filter @empcloud/server seed
       - name: Run tests
         env:
           DB_HOST: 127.0.0.1
